@@ -1,5 +1,5 @@
 # resource-metadata-schema-ontology
-As part of the European Joint Programme (EJP) for Rare Diseases resource metadata standards, the [resource metadata schema](https://github.com/ejp-rd-vp/resource-metadata-schema/tree/henriette_develop) has been developed for rare disease registries to describe their metadata that will improve the FAIR-ness of these resources. This repository defines the ontology that describes the resource metadata schema based on DCAT 2.0.
+The ERDERA Virtual Platform metadata standards include the [resource metadata schema](https://github.com/ejp-rd-vp/resource-metadata-schema/tree/henriette_develop) has been developed for rare disease registries to describe their metadata that will improve the FAIR-ness of these resources. This repository defines the ontology that describes the resource metadata schema based on DCAT 2.0.
 
 ## Tools used
 This ontology is built using [ROBOT](http://robot.obolibrary.org/). Ensure that ROBOT is installed on your computer as detailed under "1. Getting Started". 
