@@ -1,4 +1,5 @@
 http://xmlns.com/foaf/0.1/Agent
 http://xmlns.com/foaf/0.1/Organization
+http://xmlns.com/foaf/0.1/name
 http://xmlns.com/foaf/0.1/homepage
 http://xmlns.com/foaf/0.1/logo

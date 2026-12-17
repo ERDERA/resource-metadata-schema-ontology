@@ -9,6 +9,7 @@
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:dcam="http://purl.org/dc/dcam/"
+     xmlns:dcat="http://www.w3.org/ns/dcat#"
      xmlns:prov="http://www.w3.org/ns/prov#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:skos="http://www.w3.org/2004/02/skos/core#"
@@ -19,7 +20,12 @@
      xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#"
      xmlns:resource="http://semanticscience.org/resource/"
      xmlns:edamontology="http://edamontology.org/">
-    <owl:Ontology rdf:about="https://w3id.org/ejp-rd/vocabulary"/>
+    <owl:Ontology rdf:about="https://w3id.org/ejp-rd/vocabulary">
+        <terms:description>The classes and properties of the ERDERA FAIR Data Point metadata schema, based on DCAT 3. The cardinalities are in the SHACL shapes (shapes/) and in the diagram (assets/).</terms:description>
+        <terms:license rdf:resource="https://opensource.org/licenses/MIT"/>
+        <terms:title>ERDERA resource metadata schema ontology</terms:title>
+        <owl:versionInfo>2026-12-17</owl:versionInfo>
+    </owl:Ontology>
     
 
 
@@ -148,6 +154,12 @@
     
 
 
+    <!-- http://purl.obolibrary.org/obo/IAO_0100001 -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0100001"/>
+    
+
+
     <!-- http://purl.obolibrary.org/obo/RO_0001900 -->
 
     <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/RO_0001900"/>
@@ -184,9 +196,21 @@
     
 
 
+    <!-- http://purl.org/dc/elements/1.1/contributor -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/contributor"/>
+    
+
+
     <!-- http://purl.org/dc/elements/1.1/identifier -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/identifier"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/accessRights -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/accessRights"/>
     
 
 
@@ -202,9 +226,15 @@
     
 
 
-    <!-- http://purl.org/dc/terms/hasVersion -->
+    <!-- http://purl.org/dc/terms/format -->
 
-    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/hasVersion"/>
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/format"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/hasPart -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/hasPart"/>
     
 
 
@@ -214,15 +244,15 @@
     
 
 
-    <!-- http://purl.org/dc/terms/isPartOf -->
-
-    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/isPartOf"/>
-    
-
-
     <!-- http://purl.org/dc/terms/issued -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/issued"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/language -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/language"/>
     
 
 
@@ -241,6 +271,12 @@
     <!-- http://purl.org/dc/terms/publisher -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/publisher"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/rights -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/rights"/>
     
 
 
@@ -355,6 +391,18 @@
     
 
 
+    <!-- http://www.w3.org/2000/01/rdf-schema#isDefinedBy -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+    
+
+
+    <!-- http://www.w3.org/2000/01/rdf-schema#label -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2000/01/rdf-schema#label"/>
+    
+
+
     <!-- http://www.w3.org/2003/06/sw-vocab-status/ns#term_status -->
 
     <owl:AnnotationProperty rdf:about="http://www.w3.org/2003/06/sw-vocab-status/ns#term_status"/>
@@ -388,6 +436,12 @@
     <!-- http://www.w3.org/2004/02/skos/core#example -->
 
     <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#example"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#note -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#note"/>
     
 
 
@@ -652,6 +706,28 @@
         <owl:annotatedTarget>true</owl:annotatedTarget>
         <rdfs:comment>In very unusual cases.</rdfs:comment>
     </owl:Axiom>
+    
+
+
+    <!-- http://healthdataportal.eu/ns/health#healthCategory -->
+
+    <owl:ObjectProperty rdf:about="http://healthdataportal.eu/ns/health#healthCategory">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <rdfs:comment>The EHDS Article 51 health category of the data. ERDERA takes the values from the EHDS Health Categories list (https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories). Defined by HealthDCAT-AP.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://healthdataportal.eu/ns/health"/>
+        <rdfs:label>health category</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://healthdataportal.eu/ns/health#healthTheme -->
+
+    <owl:ObjectProperty rdf:about="http://healthdataportal.eu/ns/health#healthTheme">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <rdfs:comment>A health-related theme of the data, as an IRI; ERDERA suggests Wikidata, e.g. rare disease (http://www.wikidata.org/entity/Q55789681). Defined by HealthDCAT-AP.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://healthdataportal.eu/ns/health"/>
+        <rdfs:label>health theme</rdfs:label>
+    </owl:ObjectProperty>
     
 
 
@@ -1217,6 +1293,27 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     
 
 
+    <!-- http://www.w3.org/2006/vcard/ns#hasURL -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/2006/vcard/ns#hasURL">
+        <owl:equivalentProperty rdf:resource="http://www.w3.org/2006/vcard/ns#url"/>
+        <rdfs:comment xml:lang="en">To specify a uniform resource locator associated with the object</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/vcard/ns"/>
+        <rdfs:label xml:lang="en">has url</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/2006/vcard/ns#url -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/2006/vcard/ns#url">
+        <rdfs:comment xml:lang="en">This object property has been mapped</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/2006/vcard/ns"/>
+        <rdfs:label xml:lang="en">url</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- http://www.w3.org/ns/dcat#accessService -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#accessService">
@@ -1226,16 +1323,17 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:comment xml:lang="cs">Umístění či přístupový bod zpřístupňující distribuci datové sady.</rdfs:comment>
         <rdfs:comment xml:lang="es">Un sitio o end-point que da acceso a la distribución de un conjunto de datos.</rdfs:comment>
         <rdfs:comment xml:lang="it">Un sito o end-point che dà accesso alla distribuzione del set di dati.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="en">data access service</rdfs:label>
         <rdfs:label xml:lang="da">dataadgangstjeneste</rdfs:label>
         <rdfs:label xml:lang="es">servicio de acceso de datos</rdfs:label>
         <rdfs:label xml:lang="it">servizio di accesso ai dati</rdfs:label>
         <rdfs:label xml:lang="cs">služba pro přístup k datům</rdfs:label>
-        <skos:changeNote xml:lang="en">New property added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="da">Ny egenskab tilføjet i DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New property added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny egenskab tilføjet i DCAT 2.</skos:changeNote>
         <skos:definition xml:lang="en">A site or end-point that gives access to the distribution of the dataset.</skos:definition>
         <skos:definition xml:lang="da">Et websted eller endpoint der giver adgang til en repræsentation af datasættet.</skos:definition>
         <skos:definition xml:lang="cs">Umístění či přístupový bod zpřístupňující distribuci datové sady.</skos:definition>
@@ -1248,6 +1346,7 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     <!-- http://www.w3.org/ns/dcat#accessURL -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#accessURL">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
         <owl:propertyChainAxiom rdf:parseType="Collection">
             <rdf:Description rdf:about="http://www.w3.org/ns/dcat#accessService"/>
             <rdf:Description rdf:about="http://www.w3.org/ns/dcat#endpointURL"/>
@@ -1298,28 +1397,66 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     <!-- http://www.w3.org/ns/dcat#catalog -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#catalog">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/dcat#resource"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Catalog"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Catalog"/>
-        <rdfs:comment xml:lang="en">A catalog whose contents are of interest in the context of this catalog.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A catalog that is listed in the catalog.</rdfs:comment>
         <rdfs:comment xml:lang="da">Et katalog hvis indhold er relevant i forhold til det aktuelle katalog.</rdfs:comment>
         <rdfs:comment xml:lang="cs">Katalog, jehož obsah je v kontextu tohoto katalogu zajímavý.</rdfs:comment>
         <rdfs:comment xml:lang="it">Un catalogo i cui contenuti sono di interesse nel contesto di questo catalogo.</rdfs:comment>
         <rdfs:comment xml:lang="es">Un catálogo cuyo contenido es de interés en el contexto del catálogo que está siendo descripto.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="en">catalog</rdfs:label>
         <rdfs:label xml:lang="it">catalogo</rdfs:label>
         <rdfs:label xml:lang="es">catálogo</rdfs:label>
         <rdfs:label xml:lang="cs">katalog</rdfs:label>
         <rdfs:label xml:lang="da">katalog</rdfs:label>
         <skos:altLabel xml:lang="da">har delkatalog</skos:altLabel>
-        <skos:changeNote xml:lang="en">New property added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.0.</skos:changeNote>
-        <skos:definition xml:lang="en">A catalog whose contents are of interest in the context of this catalog.</skos:definition>
+        <skos:altLabel xml:lang="en">has catalog</skos:altLabel>
+        <skos:changeNote xml:lang="en">New property added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.</skos:changeNote>
+        <skos:definition xml:lang="en">A catalog that is listed in the catalog.</skos:definition>
         <skos:definition xml:lang="da">Et katalog hvis indhold er relevant i forhold til det aktuelle katalog.</skos:definition>
         <skos:definition xml:lang="cs">Katalog, jehož obsah je v kontextu tohoto katalogu zajímavý.</skos:definition>
         <skos:definition xml:lang="it">Un catalogo i cui contenuti sono di interesse nel contesto di questo catalogo.</skos:definition>
         <skos:definition xml:lang="es">Un catálogo cuyo contenido es de interés en el contexto del catálogo que está siendo descripto.</skos:definition>
+        <skos:editorialNote xml:lang="en">Status: English Definition text modified by DCAT 3 revision team, translations pending.</skos:editorialNote>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#compressFormat -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#compressFormat">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:comment xml:lang="es">El formato de la distribución en el que los datos están en forma comprimida, e.g. para reducir el tamaño del archivo a bajar.</rdfs:comment>
+        <rdfs:comment xml:lang="cs">Formát komprese souboru, ve kterém jsou data poskytována v komprimované podobě, např. ke snížení velikosti souboru ke stažení.</rdfs:comment>
+        <rdfs:comment xml:lang="it">Il formato di compressione della distribuzione nel quale i dati sono in forma compressa, ad es. per ridurre le dimensioni del file da scaricare.</rdfs:comment>
+        <rdfs:comment xml:lang="da">Kompressionsformatet for distributionen som indeholder data i et komprimeret format, fx for at reducere størrelsen af downloadfilen.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The compression format of the distribution in which the data is contained in a compressed form, e.g. to reduce the size of the downloadable file.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
+        <rdfs:label xml:lang="en">compression format</rdfs:label>
+        <rdfs:label xml:lang="es">formato de compresión</rdfs:label>
+        <rdfs:label xml:lang="it">formato di compressione</rdfs:label>
+        <rdfs:label xml:lang="cs">formát komprese</rdfs:label>
+        <rdfs:label xml:lang="da">kompressionsformat</rdfs:label>
+        <skos:changeNote xml:lang="en">New property added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny egenskab tilføjet i DCAT 2.</skos:changeNote>
+        <skos:definition xml:lang="es">El formato de la distribución en el que los datos están en forma comprimida, e.g. para reducir el tamaño del archivo a bajar.</skos:definition>
+        <skos:definition xml:lang="cs">Formát komprese souboru, ve kterém jsou data poskytována v komprimované podobě, např. ke snížení velikosti souboru ke stažení.</skos:definition>
+        <skos:definition xml:lang="it">Il formato di compressione della distribuzione nel quale i dati sono in forma compressa, ad es. per ridurre le dimensioni del file da scaricare.</skos:definition>
+        <skos:definition xml:lang="da">Kompressionsformatet for distributionen som indeholder data i et komprimeret format, fx for at reducere størrelsen af downloadfilen.</skos:definition>
+        <skos:definition xml:lang="en">The compression format of the distribution in which the data is contained in a compressed form, e.g. to reduce the size of the downloadable file.</skos:definition>
+        <skos:scopeNote xml:lang="da">Denne egenskab kan anvendes når filerne i en distribution er blevet komprimeret, fx i en ZIP-fil. Formatet BØR udtrykkes ved en medietype som defineret i &apos;IANA media types registry&apos;, hvis der optræder en relevant medietype dér: https://www.iana.org/assignments/media-types/.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">Esta propiedad se debe usar cuando los archivos de la distribución están comprimidos, por ejemplo en un archivo ZIP. El formato DEBERÍA expresarse usando un &apos;media type&apos;, tales como los definidos en el registro IANA de &apos;media types&apos; https://www.iana.org/assignments/media-types/, si está disponibles.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Questa proprietà deve essere utilizzata quando i file nella distribuzione sono compressi, ad es. in un file ZIP. Il formato DOVREBBE essere espresso usando un tipo di media come definito dal registro dei tipi di media IANA https://www.iana.org/assignments/media-types/, se disponibile.</skos:scopeNote>
+        <skos:scopeNote xml:lang="cs">Tato vlastnost se použije, když jsou soubory v distribuci komprimovány, např. v ZIP souboru. Formát BY MĚL být vyjádřen pomocí typu média definovaného v registru IANA https://www.iana.org/assignments/media-types/, pokud existuje.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This property is to be used when the files in the distribution are compressed, e.g. in a ZIP file. The format SHOULD be expressed using a media type as defined by IANA media types registry https://www.iana.org/assignments/media-types/, if available.</skos:scopeNote>
     </owl:ObjectProperty>
     
 
@@ -1363,9 +1500,10 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     <!-- http://www.w3.org/ns/dcat#dataset -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#dataset">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/dcat#resource"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Catalog"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
-        <rdfs:comment xml:lang="en">A collection of data that is listed in the catalog.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A dataset that is listed in the catalog.</rdfs:comment>
         <rdfs:comment xml:lang="da">En samling af data som er opført i kataloget.</rdfs:comment>
         <rdfs:comment xml:lang="cs">Kolekce dat, která je katalogizována v katalogu.</rdfs:comment>
         <rdfs:comment xml:lang="fr">Relie un catalogue à un jeu de données faisant partie de ce catalogue.</rdfs:comment>
@@ -1386,7 +1524,8 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:label xml:lang="ja">データセット</rdfs:label>
         <skos:altLabel xml:lang="da">datasamling</skos:altLabel>
         <skos:altLabel xml:lang="da">har datasæt</skos:altLabel>
-        <skos:definition xml:lang="en">A collection of data that is listed in the catalog.</skos:definition>
+        <skos:altLabel xml:lang="en">has dataset</skos:altLabel>
+        <skos:definition xml:lang="en">A dataset that is listed in the catalog.</skos:definition>
         <skos:definition xml:lang="da">En samling af data som er opført i kataloget.</skos:definition>
         <skos:definition xml:lang="cs">Kolekce dat, která je katalogizována v katalogu.</skos:definition>
         <skos:definition xml:lang="fr">Relie un catalogue à un jeu de données faisant partie de ce catalogue.</skos:definition>
@@ -1395,7 +1534,7 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <skos:definition xml:lang="el">Συνδέει έναν κατάλογο με ένα σύνολο δεδομένων το οποίο ανήκει στον εν λόγω κατάλογο.</skos:definition>
         <skos:definition xml:lang="ar">تربط الفهرس بقائمة بيانات ضمنه</skos:definition>
         <skos:definition xml:lang="ja">カタログの一部であるデータセット。</skos:definition>
-        <skos:editorialNote xml:lang="en">Status: English Definition text modified by DCAT revision team, Italian, Spanish and Czech translation provided, other translations pending.</skos:editorialNote>
+        <skos:editorialNote xml:lang="en">Status: English Definition text modified by DCAT 3 revision team, translations pending.</skos:editorialNote>
     </owl:ObjectProperty>
     
 
@@ -1403,7 +1542,9 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     <!-- http://www.w3.org/ns/dcat#distribution -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#distribution">
+        <owl:inverseOf rdf:resource="http://www.w3.org/ns/dcat#isDistributionOf"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
         <rdfs:comment xml:lang="en">An available distribution of the dataset.</rdfs:comment>
         <rdfs:comment xml:lang="fr">Connecte un jeu de données à des distributions disponibles.</rdfs:comment>
         <rdfs:comment xml:lang="cs">Dostupná distribuce datové sady.</rdfs:comment>
@@ -1424,6 +1565,7 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:label xml:lang="ar">توزيع</rdfs:label>
         <rdfs:label xml:lang="ja">データセット配信</rdfs:label>
         <skos:altLabel xml:lang="da">har distribution</skos:altLabel>
+        <skos:altLabel xml:lang="en">has distribution</skos:altLabel>
         <skos:definition xml:lang="en">An available distribution of the dataset.</skos:definition>
         <skos:definition xml:lang="fr">Connecte un jeu de données à des distributions disponibles.</skos:definition>
         <skos:definition xml:lang="cs">Dostupná distribuce datové sady.</skos:definition>
@@ -1441,15 +1583,16 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     <!-- http://www.w3.org/ns/dcat#downloadURL -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#downloadURL">
-        <rdfs:comment xml:lang="fr">Ceci est un lien direct à un fichier téléchargeable en un format donnée. Exple fichier CSV ou RDF. Le format est décrit par les propriétés de distribution dct:format et/ou dcat:mediaType.</rdfs:comment>
-        <rdfs:comment xml:lang="es">La URL de un archivo descargable en el formato dato. Por ejemplo, archivo CSV o archivo RDF. El formato se describe con las propiedades de la distribución dct:format y/o dcat:mediaType.</rdfs:comment>
-        <rdfs:comment xml:lang="it">Questo è un link diretto al file scaricabile in un dato formato. E.g. un file CSV o un file RDF. Il formato è descritto dal dct:format e/o dal dcat:mediaType della distribuzione.</rdfs:comment>
-        <rdfs:comment xml:lang="en">The URL of the downloadable file in a given format. E.g. CSV file or RDF file. The format is indicated by the distribution&apos;s dct:format and/or dcat:mediaType.</rdfs:comment>
-        <rdfs:comment xml:lang="cs">URL souboru ke stažení v daném formátu, například CSV nebo RDF soubor. Formát je popsán vlastností distribuce dct:format a/nebo dcat:mediaType.</rdfs:comment>
-        <rdfs:comment xml:lang="da">URL til fil der kan downloades i et bestemt format. Fx en CSV-fil eller en RDF-fil. Formatet for distributionen angives ved hjælp af egenskaberne dct:format og/eller dcat:mediaType.</rdfs:comment>
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:comment xml:lang="fr">Ceci est un lien direct à un fichier téléchargeable en un format donnée. Exple fichier CSV ou RDF. Le format est décrit par les propriétés de distribution dcterms:format et/ou dcat:mediaType.</rdfs:comment>
+        <rdfs:comment xml:lang="es">La URL de un archivo descargable en el formato dato. Por ejemplo, archivo CSV o archivo RDF. El formato se describe con las propiedades de la distribución dcterms:format y/o dcat:mediaType.</rdfs:comment>
+        <rdfs:comment xml:lang="it">Questo è un link diretto al file scaricabile in un dato formato. E.g. un file CSV o un file RDF. Il formato è descritto dal dcterms:format e/o dal dcat:mediaType della distribuzione.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The URL of the downloadable file in a given format. E.g. CSV file or RDF file. The format is indicated by the distribution&apos;s dcterms:format and/or dcat:mediaType.</rdfs:comment>
+        <rdfs:comment xml:lang="cs">URL souboru ke stažení v daném formátu, například CSV nebo RDF soubor. Formát je popsán vlastností distribuce dcterms:format a/nebo dcat:mediaType.</rdfs:comment>
+        <rdfs:comment xml:lang="da">URL til fil der kan downloades i et bestemt format. Fx en CSV-fil eller en RDF-fil. Formatet for distributionen angives ved hjælp af egenskaberne dcterms:format og/eller dcat:mediaType.</rdfs:comment>
         <rdfs:comment xml:lang="ja">dcat:downloadURLはdcat:accessURLの特定の形式です。しかし、DCATプロファイルが非ダウンロード・ロケーションに対してのみaccessURLを用いる場合には、より強い分離を課すことを望む可能性があるため、この含意を強化しないように、DCATは、dcat:downloadURLをdcat:accessURLのサブプロパティーであると定義しません。</rdfs:comment>
-        <rdfs:comment xml:lang="el">Είναι ένας σύνδεσμος άμεσης μεταφόρτωσης ενός αρχείου σε μια δεδομένη μορφή. Π.χ. ένα αρχείο CSV ή RDF. Η μορφη αρχείου περιγράφεται από τις ιδιότητες dct:format ή/και dcat:mediaType της διανομής.</rdfs:comment>
-        <rdfs:comment xml:lang="ar">رابط مباشر لملف يمكن تحميله. نوع الملف يتم توصيفه باستخدام الخاصية dct:format dcat:mediaType </rdfs:comment>
+        <rdfs:comment xml:lang="el">Είναι ένας σύνδεσμος άμεσης μεταφόρτωσης ενός αρχείου σε μια δεδομένη μορφή. Π.χ. ένα αρχείο CSV ή RDF. Η μορφη αρχείου περιγράφεται από τις ιδιότητες dcterms:format ή/και dcat:mediaType της διανομής.</rdfs:comment>
+        <rdfs:comment xml:lang="ar">رابط مباشر لملف يمكن تحميله. نوع الملف يتم توصيفه باستخدام الخاصية dcterms:format dcat:mediaType </rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.w3.org/TR/vocab-dcat/"/>
         <rdfs:label xml:lang="es">URL de descarga</rdfs:label>
         <rdfs:label xml:lang="fr">URL de téléchargement</rdfs:label>
@@ -1460,15 +1603,15 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:label xml:lang="da">downloadURL</rdfs:label>
         <rdfs:label xml:lang="ar">رابط تحميل</rdfs:label>
         <rdfs:label xml:lang="ja">ダウンロードURL</rdfs:label>
-        <skos:definition xml:lang="fr">Ceci est un lien direct à un fichier téléchargeable en un format donnée. Exple fichier CSV ou RDF. Le format est décrit par les propriétés de distribution dct:format et/ou dcat:mediaType.</skos:definition>
-        <skos:definition xml:lang="es">La URL de un archivo descargable en el formato dato. Por ejemplo, archivo CSV o archivo RDF. El formato se describe con las propiedades de la distribución dct:format y/o dcat:mediaType.</skos:definition>
-        <skos:definition xml:lang="it">Questo è un link diretto al file scaricabile in un dato formato. E.g. un file CSV o un file RDF. Il formato è descritto dal dct:format e/o dal dcat:mediaType della distribuzione.</skos:definition>
-        <skos:definition xml:lang="en">The URL of the downloadable file in a given format. E.g. CSV file or RDF file. The format is indicated by the distribution&apos;s dct:format and/or dcat:mediaType.</skos:definition>
-        <skos:definition xml:lang="cs">URL souboru ke stažení v daném formátu, například CSV nebo RDF soubor. Formát je popsán vlastností distribuce dct:format a/nebo dcat:mediaType.</skos:definition>
-        <skos:definition xml:lang="da">URL til fil der kan downloades i et bestemt format. Fx en CSV-fil eller en RDF-fil. Formatet for distributionen angives ved hjælp af egenskaberne dct:format og/eller dcat:mediaType.</skos:definition>
+        <skos:definition xml:lang="fr">Ceci est un lien direct à un fichier téléchargeable en un format donnée. Exple fichier CSV ou RDF. Le format est décrit par les propriétés de distribution dcterms:format et/ou dcat:mediaType.</skos:definition>
+        <skos:definition xml:lang="es">La URL de un archivo descargable en el formato dato. Por ejemplo, archivo CSV o archivo RDF. El formato se describe con las propiedades de la distribución dcterms:format y/o dcat:mediaType.</skos:definition>
+        <skos:definition xml:lang="it">Questo è un link diretto al file scaricabile in un dato formato. E.g. un file CSV o un file RDF. Il formato è descritto dal dcterms:format e/o dal dcat:mediaType della distribuzione.</skos:definition>
+        <skos:definition xml:lang="en">The URL of the downloadable file in a given format. E.g. CSV file or RDF file. The format is indicated by the distribution&apos;s dcterms:format and/or dcat:mediaType.</skos:definition>
+        <skos:definition xml:lang="cs">URL souboru ke stažení v daném formátu, například CSV nebo RDF soubor. Formát je popsán vlastností distribuce dcterms:format a/nebo dcat:mediaType.</skos:definition>
+        <skos:definition xml:lang="da">URL til fil der kan downloades i et bestemt format. Fx en CSV-fil eller en RDF-fil. Formatet for distributionen angives ved hjælp af egenskaberne dcterms:format og/eller dcat:mediaType.</skos:definition>
         <skos:definition xml:lang="ja">dcat:downloadURLはdcat:accessURLの特定の形式です。しかし、DCATプロファイルが非ダウンロード・ロケーションに対してのみaccessURLを用いる場合には、より強い分離を課すことを望む可能性があるため、この含意を強化しないように、DCATは、dcat:downloadURLをdcat:accessURLのサブプロパティーであると定義しません。</skos:definition>
-        <skos:definition xml:lang="el">Είναι ένας σύνδεσμος άμεσης μεταφόρτωσης ενός αρχείου σε μια δεδομένη μορφή. Π.χ. ένα αρχείο CSV ή RDF. Η μορφη αρχείου περιγράφεται από τις ιδιότητες dct:format ή/και dcat:mediaType της διανομής.</skos:definition>
-        <skos:definition xml:lang="ar">رابط مباشر لملف يمكن تحميله. نوع الملف يتم توصيفه باستخدام الخاصية dct:format dcat:mediaType </skos:definition>
+        <skos:definition xml:lang="el">Είναι ένας σύνδεσμος άμεσης μεταφόρτωσης ενός αρχείου σε μια δεδομένη μορφή. Π.χ. ένα αρχείο CSV ή RDF. Η μορφη αρχείου περιγράφεται από τις ιδιότητες dcterms:format ή/και dcat:mediaType της διανομής.</skos:definition>
+        <skos:definition xml:lang="ar">رابط مباشر لملف يمكن تحميله. نوع الملف يتم توصيفه باستخدام الخاصية dcterms:format dcat:mediaType </skos:definition>
         <skos:editorialNote xml:lang="en">Status: English  Definition text modified by DCAT revision team, Italian, Spanish and Czech translation updated, other translations pending.</skos:editorialNote>
         <skos:editorialNote xml:lang="en">rdfs:label, rdfs:comment and/or skos:scopeNote have been modified. Non-english versions must be updated.</skos:editorialNote>
         <skos:scopeNote xml:lang="es">El valor es una URL.</skos:scopeNote>
@@ -1491,16 +1634,17 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:comment xml:lang="cs">Popis přístupového bodu služby včetně operací, parametrů apod.</rdfs:comment>
         <rdfs:comment xml:lang="es">Una descripción del end-point del servicio, incluyendo sus operaciones, parámetros, etc.</rdfs:comment>
         <rdfs:comment xml:lang="it">Una descrizione dell&apos;endpoint del servizio, incluse le sue operazioni, parametri, ecc.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="es">descripción del end-point del servicio</rdfs:label>
         <rdfs:label xml:lang="en">description of service end-point</rdfs:label>
         <rdfs:label xml:lang="it">descrizione dell&apos;endpoint del servizio</rdfs:label>
         <rdfs:label xml:lang="da">endpointbeskrivelse</rdfs:label>
         <rdfs:label xml:lang="cs">popis přístupového bodu služby</rdfs:label>
-        <skos:changeNote xml:lang="en">New property in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="en">Nueva propiedad agregada en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="da">Ny egenskab i DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New property in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="en">Nueva propiedad agregada en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny egenskab i DCAT 2.</skos:changeNote>
         <skos:definition xml:lang="en">A description of the service end-point, including its operations, parameters etc.</skos:definition>
         <skos:definition xml:lang="da">En beskrivelse af det pågældende tjenesteendpoint, inklusiv dets operationer, parametre etc.</skos:definition>
         <skos:definition xml:lang="cs">Popis přístupového bodu služby včetně operací, parametrů apod.</skos:definition>
@@ -1508,12 +1652,12 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <skos:definition xml:lang="it">Una descrizione dell&apos;endpoint del servizio, incluse le sue operazioni, parametri, ecc.</skos:definition>
         <skos:scopeNote xml:lang="en">An endpoint description may be expressed in a machine-readable form, such as an OpenAPI (Swagger) description, an OGC GetCapabilities response, a SPARQL Service Description, an OpenSearch or WSDL document, a Hydra API description, else in text or some other informal mode if a formal representation is not possible.</skos:scopeNote>
         <skos:scopeNote xml:lang="da">En beskrivelse af et endpoint kan udtrykkes i et maskinlæsbart format, såsom OpenAPI (Swagger)-beskrivelser, et OGC GetCapabilities svar, en SPARQL tjenestebeskrivelse, en OpenSearch- eller et WSDL-dokument, en Hydra-API-beskrivelse, eller i tekstformat eller i et andet uformelt format, hvis en formel repræsentation ikke er mulig.</skos:scopeNote>
-        <skos:scopeNote xml:lang="da">Endpointbeskrivelsen giver specifikke oplysninger om den konkrete endpointinstans, mens dct:conformsTo anvendes til at indikere den overordnede standard eller specifikation som endpointet er i overensstemmelse med.</skos:scopeNote>
-        <skos:scopeNote xml:lang="es">La descripción del endpoint brinda detalles específicos de la instancia del endpoint, mientras que dct:conformsTo se usa para indicar el estándar general o especificación que implementa el endpoint.</skos:scopeNote>
-        <skos:scopeNote xml:lang="it">La descrizione dell&apos;endpoint fornisce dettagli specifici dell&apos;istanza dell&apos;endpoint reale, mentre dct:conformsTo viene utilizzato per indicare lo standard o le specifiche implementate dall&apos;endpoint.</skos:scopeNote>
-        <skos:scopeNote xml:lang="cs">Popis přístupového bodu dává specifické detaily jeho konkrétní instance, zatímco dct:conformsTo indikuje obecný standard či specifikaci kterou přístupový bod implementuje.</skos:scopeNote>
+        <skos:scopeNote xml:lang="da">Endpointbeskrivelsen giver specifikke oplysninger om den konkrete endpointinstans, mens dcterms:conformsTo anvendes til at indikere den overordnede standard eller specifikation som endpointet er i overensstemmelse med.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">La descripción del endpoint brinda detalles específicos de la instancia del endpoint, mientras que dcterms:conformsTo se usa para indicar el estándar general o especificación que implementa el endpoint.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">La descrizione dell&apos;endpoint fornisce dettagli specifici dell&apos;istanza dell&apos;endpoint reale, mentre dcterms:conformsTo viene utilizzato per indicare lo standard o le specifiche implementate dall&apos;endpoint.</skos:scopeNote>
+        <skos:scopeNote xml:lang="cs">Popis přístupového bodu dává specifické detaily jeho konkrétní instance, zatímco dcterms:conformsTo indikuje obecný standard či specifikaci kterou přístupový bod implementuje.</skos:scopeNote>
         <skos:scopeNote xml:lang="cs">Popis přístupového bodu může být vyjádřen ve strojově čitelné formě, například jako popis OpenAPI (Swagger), odpověď služby OGC getCapabilities, pomocí slovníku SPARQL Service Description, jako OpenSearch či WSDL document, jako popis API dle slovníku Hydra, a nebo textově nebo jiným neformálním způsobem, pokud není možno použít formální reprezentaci.</skos:scopeNote>
-        <skos:scopeNote xml:lang="en">The endpoint description gives specific details of the actual endpoint instance, while dct:conformsTo is used to indicate the general standard or specification that the endpoint implements.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">The endpoint description gives specific details of the actual endpoint instance, while dcterms:conformsTo is used to indicate the general standard or specification that the endpoint implements.</skos:scopeNote>
         <skos:scopeNote xml:lang="es">Una descripción del endpoint del servicio puede expresarse en un formato que la máquina puede interpretar, tal como una descripción basada en OpenAPI (Swagger), una respuesta OGC GetCapabilities, una descripción de un servicio SPARQL, un documento OpenSearch o WSDL, una descripción con la Hydra API, o en texto u otro modo informal si la representación formal no es posible.</skos:scopeNote>
         <skos:scopeNote xml:lang="it">Una descrizione dell&apos;endpoint può essere espressa in un formato leggibile dalla macchina, come una descrizione OpenAPI (Swagger), una risposta GetCapabilities OGC, una descrizione del servizio SPARQL, un documento OpenSearch o WSDL, una descrizione API Hydra, o con del testo o qualche altra modalità informale se una rappresentazione formale non è possibile.</skos:scopeNote>
     </owl:ObjectProperty>
@@ -1529,15 +1673,16 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:comment xml:lang="es">La posición raíz o end-point principal del servicio (una IRI web).</rdfs:comment>
         <rdfs:comment xml:lang="da">Rodplaceringen eller det primære endpoint for en tjeneste (en web-resolverbar IRI).</rdfs:comment>
         <rdfs:comment xml:lang="en">The root location or primary endpoint of the service (a web-resolvable IRI).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="es">end-point del servicio</rdfs:label>
         <rdfs:label xml:lang="it">end-point del servizio</rdfs:label>
         <rdfs:label xml:lang="cs">přístupový bod služby</rdfs:label>
         <rdfs:label xml:lang="en">service end-point</rdfs:label>
         <rdfs:label xml:lang="da">tjenesteendpoint</rdfs:label>
-        <skos:changeNote xml:lang="en">New property in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà in DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New property in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà in DCAT 2.</skos:changeNote>
         <skos:definition xml:lang="cs">Kořenové umístění nebo hlavní přístupový bod služby (IRI přístupné přes Web).</skos:definition>
         <skos:definition xml:lang="it">La locazione principale o l&apos;endpoint primario del servizio (un IRI risolvibile via web).</skos:definition>
         <skos:definition xml:lang="es">La posición raíz o end-point principal del servicio (una IRI web).</skos:definition>
@@ -1556,15 +1701,16 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:comment xml:lang="es">La función de una entidad o agente con respecto a otra entidad o recurso.</rdfs:comment>
         <rdfs:comment xml:lang="it">La funzione di un&apos;entità o un agente rispetto ad un&apos;altra entità o risorsa.</rdfs:comment>
         <rdfs:comment xml:lang="en">The function of an entity or agent with respect to another entity or resource.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="it">haRuolo</rdfs:label>
         <rdfs:label xml:lang="en">hadRole</rdfs:label>
         <rdfs:label xml:lang="da">havde rolle</rdfs:label>
         <rdfs:label xml:lang="cs">sehraná role</rdfs:label>
         <rdfs:label xml:lang="it">tiene rol</rdfs:label>
-        <skos:changeNote xml:lang="en">New property added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New property added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.</skos:changeNote>
         <skos:definition xml:lang="da">Den funktion en entitet eller aktør har i forhold til en anden ressource.</skos:definition>
         <skos:definition xml:lang="cs">Funkce entity či agenta ve vztahu k jiné entitě či zdroji.</skos:definition>
         <skos:definition xml:lang="es">La función de una entidad o agente con respecto a otra entidad o recurso.</skos:definition>
@@ -1584,6 +1730,37 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <skos:scopeNote xml:lang="es">Puede usarse en una atribución cualificada para especificar el rol de una Entidad con respecto a otra Entidad. Se recomienda que su valor se tome de un vocabulario controlado de roles de entidades como por ejemplo: ISO 19115 DS_AssociationTypeCode http://registry.it.csiro.au/def/isotc211/DS_AssociationTypeCode; IANA Registry of Link Relations https://www.iana.org/assignments/link-relation; esquema de metadatos de DataCite; MARC relators https://id.loc.gov/vocabulary/relators.</skos:scopeNote>
         <skos:scopeNote xml:lang="it">Può essere utilizzata in una relazione qualificata per specificare il ruolo di un&apos;entità rispetto a un&apos;altra entità. Si raccomanda che il valore sia preso da un vocabolario controllato di ruoli di entità come ISO 19115 DS_AssociationTypeCode http://registry.it.csiro.au/def/isotc211/DS_AssociationTypeCode, IANA Registry of Link Relations https://www.iana.org/assignments/link-relation, DataCite metadata schema, o MARC relators https://id.loc.gov/vocabulary/relators.</skos:scopeNote>
         <skos:scopeNote xml:lang="it">Può essere utilizzato in un&apos;attribuzione qualificata per specificare il ruolo di un agente rispetto a un&apos;entità. Si raccomanda che il valore sia preso da un vocabolario controllato di ruoli di agente, come ad esempio http://registry.it.csiro.au/def/isotc211/CI_RoleCode.</skos:scopeNote>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#inCatalog -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#inCatalog">
+        <owl:inverseOf rdf:resource="http://www.w3.org/ns/dcat#resource"/>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+        <skos:changeNote xml:lang="en">New property added in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 3.</skos:changeNote>
+        <skos:scopeNote xml:lang="es">Esta propiedad inversa PUEDE usarse sólo en combinación con su inversa, y NO PUEDE utilizarse en su reemplazo.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Questa proprietà PUÒ essere usata solo insieme alla sua inversa, e NON DEVE essere usata per sostituirla.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This property MAY be used only in addition to its inverse, and it MUST NOT be used to replace it.</skos:scopeNote>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#isDistributionOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#isDistributionOf">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+        <skos:changeNote xml:lang="en">New property added in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 3.</skos:changeNote>
+        <skos:scopeNote xml:lang="es">Esta propiedad inversa PUEDE usarse sólo en combinación con su inversa, y NO PUEDE utilizarse en su reemplazo.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Questa proprietà PUÒ essere usata solo insieme alla sua inversa, e NON DEVE essere usata per sostituirla.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This property MAY be used only in addition to its inverse, and it MUST NOT be used to replace it.</skos:scopeNote>
     </owl:ObjectProperty>
     
 
@@ -1634,15 +1811,16 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     <!-- http://www.w3.org/ns/dcat#mediaType -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#mediaType">
-        <rdfs:comment xml:lang="fr">Cette propriété doit être utilisée quand c&apos;est définit le type de média de la distribution en IANA, sinon dct:format DOIT être utilisé avec différentes valeurs.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Esta propiedad debe ser usada cuando está definido el tipo de media de la distribución en IANA, de otra manera dct:format puede ser utilizado con diferentes valores</rdfs:comment>
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:comment xml:lang="fr">Cette propriété doit être utilisée quand c&apos;est définit le type de média de la distribution en IANA, sinon dcterms:format DOIT être utilisé avec différentes valeurs.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Esta propiedad debe ser usada cuando está definido el tipo de media de la distribución en IANA, de otra manera dcterms:format puede ser utilizado con diferentes valores</rdfs:comment>
         <rdfs:comment xml:lang="it">Il tipo di media della distribuzione come definito da IANA</rdfs:comment>
         <rdfs:comment xml:lang="da">Medietypen for distributionen som den er defineret af IANA.</rdfs:comment>
         <rdfs:comment xml:lang="en">The media type of the distribution as defined by IANA</rdfs:comment>
         <rdfs:comment xml:lang="cs">Typ média distribuce definovaný v IANA.</rdfs:comment>
-        <rdfs:comment xml:lang="el">Η ιδιότητα αυτή ΘΑ ΠΡΕΠΕΙ να χρησιμοποιείται όταν ο τύπος μέσου μίας διανομής είναι ορισμένος στο IANA, αλλιώς η ιδιότητα dct:format ΔΥΝΑΤΑΙ να χρησιμοποιηθεί με διαφορετικές τιμές.</rdfs:comment>
+        <rdfs:comment xml:lang="el">Η ιδιότητα αυτή ΘΑ ΠΡΕΠΕΙ να χρησιμοποιείται όταν ο τύπος μέσου μίας διανομής είναι ορισμένος στο IANA, αλλιώς η ιδιότητα dcterms:format ΔΥΝΑΤΑΙ να χρησιμοποιηθεί με διαφορετικές τιμές.</rdfs:comment>
         <rdfs:comment xml:lang="ar">يجب استخدام هذه الخاصية إذا كان نوع الملف معرف ضمن IANA</rdfs:comment>
-        <rdfs:comment xml:lang="ja">このプロパティーは、配信のメディア・タイプがIANAで定義されているときに使用すべきで（SHOULD）、そうでない場合には、dct:formatを様々な値と共に使用できます（MAY）。</rdfs:comment>
+        <rdfs:comment xml:lang="ja">このプロパティーは、配信のメディア・タイプがIANAで定義されているときに使用すべきで（SHOULD）、そうでない場合には、dcterms:formatを様々な値と共に使用できます（MAY）。</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.w3.org/TR/vocab-dcat/"/>
         <rdfs:label xml:lang="en">media type</rdfs:label>
         <rdfs:label xml:lang="da">medietype</rdfs:label>
@@ -1656,21 +1834,95 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <skos:changeNote xml:lang="it">Il range di dcat:mediaType è stato ristretto  come parte della revisione di DCAT.</skos:changeNote>
         <skos:changeNote xml:lang="cs">Obor hodnot dcat:mediaType byl zúžen v této revizi DCAT.</skos:changeNote>
         <skos:changeNote xml:lang="en">The range of dcat:mediaType has been tightened as part of the revision of DCAT.</skos:changeNote>
-        <skos:definition xml:lang="fr">Cette propriété doit être utilisée quand c&apos;est définit le type de média de la distribution en IANA, sinon dct:format DOIT être utilisé avec différentes valeurs.</skos:definition>
-        <skos:definition xml:lang="es">Esta propiedad debe ser usada cuando está definido el tipo de media de la distribución en IANA, de otra manera dct:format puede ser utilizado con diferentes valores.</skos:definition>
+        <skos:definition xml:lang="fr">Cette propriété doit être utilisée quand c&apos;est définit le type de média de la distribution en IANA, sinon dcterms:format DOIT être utilisé avec différentes valeurs.</skos:definition>
+        <skos:definition xml:lang="es">Esta propiedad debe ser usada cuando está definido el tipo de media de la distribución en IANA, de otra manera dcterms:format puede ser utilizado con diferentes valores.</skos:definition>
         <skos:definition xml:lang="it">Il tipo di media della distribuzione come definito da IANA.</skos:definition>
         <skos:definition xml:lang="da">Medietypen for distributionen som den er defineret af IANA.</skos:definition>
         <skos:definition xml:lang="en">The media type of the distribution as defined by IANA.</skos:definition>
         <skos:definition xml:lang="cs">Typ média distribuce definovaný v IANA.</skos:definition>
-        <skos:definition xml:lang="el">Η ιδιότητα αυτή ΘΑ ΠΡΕΠΕΙ να χρησιμοποιείται όταν ο τύπος μέσου μίας διανομής είναι ορισμένος στο IANA, αλλιώς η ιδιότητα dct:format ΔΥΝΑΤΑΙ να χρησιμοποιηθεί με διαφορετικές τιμές.</skos:definition>
+        <skos:definition xml:lang="el">Η ιδιότητα αυτή ΘΑ ΠΡΕΠΕΙ να χρησιμοποιείται όταν ο τύπος μέσου μίας διανομής είναι ορισμένος στο IANA, αλλιώς η ιδιότητα dcterms:format ΔΥΝΑΤΑΙ να χρησιμοποιηθεί με διαφορετικές τιμές.</skos:definition>
         <skos:definition xml:lang="ar">يجب استخدام هذه الخاصية إذا كان نوع الملف معرف ضمن IANA</skos:definition>
-        <skos:definition xml:lang="ja">このプロパティーは、配信のメディア・タイプがIANAで定義されているときに使用すべきで（SHOULD）、そうでない場合には、dct:formatを様々な値と共に使用できます（MAY）。</skos:definition>
+        <skos:definition xml:lang="ja">このプロパティーは、配信のメディア・タイプがIANAで定義されているときに使用すべきで（SHOULD）、そうでない場合には、dcterms:formatを様々な値と共に使用できます（MAY）。</skos:definition>
         <skos:editorialNote xml:lang="en">Status: English Definition text modified by DCAT revision team, Italian and Czech translation provided, other translations pending. Note some inconsistency on def vs. usage.</skos:editorialNote>
-        <skos:scopeNote xml:lang="da">Denne egenskab BØR anvendes hvis distributionens medietype optræder i &apos;IANA media types registry&apos; https://www.iana.org/assignments/media-types/, ellers KAN egenskaben dct:format anvendes med et andet udfaldsrum.</skos:scopeNote>
-        <skos:scopeNote xml:lang="es">Esta propiedad DEBERÍA usarse cuando el &apos;media type&apos; de la distribución está definido en el registro IANA de &apos;media types&apos; https://www.iana.org/assignments/media-types/, de lo contrario, dct:format PUEDE usarse con distintos valores.</skos:scopeNote>
-        <skos:scopeNote xml:lang="it">Questa proprietà DEVE essere usata quando il tipo di media della distribuzione è definito nel registro dei tipi di media IANA https://www.iana.org/assignments/media-types/, altrimenti dct:format PUO &apos;essere usato con differenti valori.</skos:scopeNote>
-        <skos:scopeNote xml:lang="cs">Tato vlastnost BY MĚLA být použita, je-li typ média distribuce definován v registru IANA https://www.iana.org/assignments/media-types/. V ostatních případech MŮŽE být použita vlastnost dct:format s jinými hodnotami.</skos:scopeNote>
-        <skos:scopeNote xml:lang="en">This property SHOULD be used when the media type of the distribution is defined in the IANA media types registry https://www.iana.org/assignments/media-types/, otherwise dct:format MAY be used with different values.</skos:scopeNote>
+        <skos:scopeNote xml:lang="da">Denne egenskab BØR anvendes hvis distributionens medietype optræder i &apos;IANA media types registry&apos; https://www.iana.org/assignments/media-types/, ellers KAN egenskaben dcterms:format anvendes med et andet udfaldsrum.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">Esta propiedad DEBERÍA usarse cuando el &apos;media type&apos; de la distribución está definido en el registro IANA de &apos;media types&apos; https://www.iana.org/assignments/media-types/, de lo contrario, dcterms:format PUEDE usarse con distintos valores.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Questa proprietà DEVE essere usata quando il tipo di media della distribuzione è definito nel registro dei tipi di media IANA https://www.iana.org/assignments/media-types/, altrimenti dcterms:format PUO &apos;essere usato con differenti valori.</skos:scopeNote>
+        <skos:scopeNote xml:lang="cs">Tato vlastnost BY MĚLA být použita, je-li typ média distribuce definován v registru IANA https://www.iana.org/assignments/media-types/. V ostatních případech MŮŽE být použita vlastnost dcterms:format s jinými hodnotami.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This property SHOULD be used when the media type of the distribution is defined in the IANA media types registry https://www.iana.org/assignments/media-types/, otherwise dcterms:format MAY be used with different values.</skos:scopeNote>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#nextVersion -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#nextVersion">
+        <owl:inverseOf rdf:resource="http://www.w3.org/ns/dcat#previousVersion"/>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+        <skos:changeNote xml:lang="en">New property added in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 3.</skos:changeNote>
+        <skos:scopeNote xml:lang="es">Esta propiedad inversa PUEDE usarse sólo en combinación con su inversa, y NO PUEDE utilizarse en su reemplazo.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Questa proprietà PUÒ essere usata solo insieme alla sua inversa, e NON DEVE essere usata per sostituirla.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This property MAY be used only in addition to its inverse, and it MUST NOT be used to replace it.</skos:scopeNote>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#packageFormat -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#packageFormat">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:comment xml:lang="cs">Balíčkový formát souboru, ve kterém je jeden či více souborů seskupeno dohromady, např. aby bylo možné stáhnout sadu souvisejících souborů naráz.</rdfs:comment>
+        <rdfs:comment xml:lang="es">El formato del archivo en que se agrupan uno o más archivos de datos, e.g. para permitir que un conjunto de archivos relacionados se bajen juntos.</rdfs:comment>
+        <rdfs:comment xml:lang="da">Format til pakning af data med henblik på distribution af en eller flere relaterede datafiler der samles til en enhed med henblik på samlet distribution. </rdfs:comment>
+        <rdfs:comment xml:lang="it">Il formato di impacchettamento della distribuzione in cui uno o più file di dati sono raggruppati insieme, ad es. per abilitare un insieme di file correlati da scaricare insieme.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The package format of the distribution in which one or more data files are grouped together, e.g. to enable a set of related files to be downloaded together.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
+        <rdfs:label xml:lang="es">formato de empaquetado</rdfs:label>
+        <rdfs:label xml:lang="it">formato di impacchettamento</rdfs:label>
+        <rdfs:label xml:lang="cs">formát balíčku</rdfs:label>
+        <rdfs:label xml:lang="en">packaging format</rdfs:label>
+        <rdfs:label xml:lang="da">pakkeformat</rdfs:label>
+        <skos:changeNote xml:lang="en">New property added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny egenskab tilføjet i DCAT 2.</skos:changeNote>
+        <skos:definition xml:lang="cs">Balíčkový formát souboru, ve kterém je jeden či více souborů seskupeno dohromady, např. aby bylo možné stáhnout sadu souvisejících souborů naráz.</skos:definition>
+        <skos:definition xml:lang="es">El formato del archivo en que se agrupan uno o más archivos de datos, e.g. para permitir que un conjunto de archivos relacionados se bajen juntos.</skos:definition>
+        <skos:definition xml:lang="it">Il formato di impacchettamento della distribuzione in cui uno o più file di dati sono raggruppati insieme, ad es. per abilitare un insieme di file correlati da scaricare insieme.</skos:definition>
+        <skos:definition xml:lang="en">The package format of the distribution in which one or more data files are grouped together, e.g. to enable a set of related files to be downloaded together.</skos:definition>
+        <skos:scopeNote xml:lang="da">Denne egenskab kan anvendes hvis filerne i en distribution er pakket, fx i en TAR-fil, en Frictionless Data Package eller en Bagit-fil. Formatet BØR udtrykkes ved en medietype som defineret i &apos;IANA media types registry&apos;, hvis der optræder en relevant medietype dér: https://www.iana.org/assignments/media-types/.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">Esta propiedad se debe usar cuando los archivos de la distribución están empaquetados, por ejemplo en un archivo TAR, Frictionless Data Package o Bagit. El formato DEBERÍA expresarse usando un &apos;media type&apos;, tales como los definidos en el registro IANA de &apos;media types&apos; https://www.iana.org/assignments/media-types/, si está disponibles.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Questa proprietà deve essere utilizzata quando i file nella distribuzione sono impacchettati, ad esempio in un file TAR, Frictionless Data Package o Bagit. Il formato DOVREBBE essere espresso utilizzando un tipo di supporto come definito dal registro dei tipi di media IANA https://www.iana.org/assignments/media-types/, se disponibili.</skos:scopeNote>
+        <skos:scopeNote xml:lang="cs">Tato vlastnost se použije, když jsou soubory v distribuci zabaleny, např. v souboru TAR, v balíčku Frictionless Data Package nebo v souboru Bagit. Formát BY MĚL být vyjádřen pomocí typu média definovaného v registru IANA https://www.iana.org/assignments/media-types/, pokud existuje.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This property to be used when the files in the distribution are packaged, e.g. in a TAR file, a Frictionless Data Package or a Bagit file. The format SHOULD be expressed using a media type as defined by IANA media types registry https://www.iana.org/assignments/media-types/, if available.</skos:scopeNote>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#previousVersion -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#previousVersion">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasRevisionOf"/>
+        <rdfs:comment xml:lang="it">La versione precedente di una risorsa.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The previous version of a resource in a lineage [PAV].</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+        <rdfs:label xml:lang="en">previous version</rdfs:label>
+        <rdfs:label xml:lang="it">versione precedente</rdfs:label>
+        <rdfs:label xml:lang="es">versión anterior</rdfs:label>
+        <skos:changeNote xml:lang="en">New property added in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny egenskab tilføjet i DCAT 3.</skos:changeNote>
+        <skos:definition xml:lang="it">La versione precedente di una risorsa.</skos:definition>
+        <skos:definition xml:lang="en">The previous version of a resource in a lineage [PAV].</skos:definition>
+        <skos:scopeNote xml:lang="it">La nozione di versione usata da questa proprietà è limitata a versioni risultanti da revisioni a cui una risorsa è soggetta nel suo ciclo di vita. Uno dei casi tipici è la rappresentazione della storia delle versioni di un dataset, che sono state pubblicate nel corso del tempo.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Questa proprietà è usata per specificare una catena di versioni, costituita da snapshot di una risorsa.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">The notion of version used by this property is limited to versions resulting from revisions occurring to a resource as part of its life-cycle. One of the typical cases here is representing the history of the versions of a dataset that have been released over time.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This property is meant to be used to specify a version chain, consisting of snapshots of a resource.</skos:scopeNote>
     </owl:ObjectProperty>
     
 
@@ -1684,16 +1936,17 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:comment xml:lang="en">Link to a description of a relationship with another resource.</rdfs:comment>
         <rdfs:comment xml:lang="cs">Odkaz na popis vztahu s jiným zdrojem.</rdfs:comment>
         <rdfs:comment xml:lang="da">Reference til en beskrivelse af en relation til en anden ressource.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="da">Kvalificeret relation</rdfs:label>
         <rdfs:label xml:lang="cs">kvalifikovaný vztah</rdfs:label>
         <rdfs:label xml:lang="en">qualified relation</rdfs:label>
         <rdfs:label xml:lang="es">relación calificada</rdfs:label>
         <rdfs:label xml:lang="it">relazione qualificata</rdfs:label>
-        <skos:changeNote xml:lang="en">New property added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="da">Ny egenskab tilføjet i DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Propiedad nueva añadida en DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New property added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny egenskab tilføjet i DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Propiedad nueva añadida en DCAT 2.</skos:changeNote>
         <skos:definition xml:lang="es">Enlace a una descripción de la relación con otro recurso.</skos:definition>
         <skos:definition xml:lang="it">Link a una descrizione di una relazione con un&apos;altra risorsa.</skos:definition>
         <skos:definition xml:lang="en">Link to a description of a relationship with another resource.</skos:definition>
@@ -1704,11 +1957,11 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <skos:editorialNote xml:lang="da">Introduceret i DCAT med henblik på at supplere de øvrige kvalificerede relationer fra PROV. </skos:editorialNote>
         <skos:editorialNote xml:lang="cs">Přidáno do DCAT k doplnění jiných kvalifikovaných vztahů ze slovníku PROV.</skos:editorialNote>
         <skos:editorialNote xml:lang="es">Se incluyó en DCAT para complementar las relaciones calificadas disponibles en PROV.</skos:editorialNote>
-        <skos:scopeNote xml:lang="da">Anvendes til at referere til en anden ressource hvor relationens betydning er kendt men ikke matcher en af de standardiserede egenskaber fra Dublin Core (dct:hasPart, dct:isPartOf, dct:conformsTo, dct:isFormatOf, dct:hasFormat, dct:isVersionOf, dct:hasVersion, dct:replaces, dct:isReplacedBy, dct:references, dct:isReferencedBy, dct:requires, dct:isRequiredBy) eller PROV-O-egenskaber (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
-        <skos:scopeNote xml:lang="cs">Použito pro odkazování na jiný zdroj, kde druh vztahu je znám, ale neodpovídá standardním vlastnostem ze slovníku Dublin Core (dct:hasPart, dct:isPartOf, dct:conformsTo, dct:isFormatOf, dct:hasFormat, dct:isVersionOf, dct:hasVersion, dct:replaces, dct:isReplacedBy, dct:references, dct:isReferencedBy, dct:requires, dct:isRequiredBy) či slovníku PROV-O (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
-        <skos:scopeNote xml:lang="es">Se usa para asociar con otro recurso para el cuál la naturaleza de la relación es conocida pero no es ninguna de las propiedades que provee el estándar Dublin Core (dct:hasPart, dct:isPartOf, dct:conformsTo, dct:isFormatOf, dct:hasFormat, dct:isVersionOf, dct:hasVersion, dct:replaces, dct:isReplacedBy, dct:references, dct:isReferencedBy, dct:requires, dct:isRequiredBy) or PROV-O properties (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
-        <skos:scopeNote xml:lang="en">Used to link to another resource where the nature of the relationship is known but does not match one of the standard Dublin Core properties (dct:hasPart, dct:isPartOf, dct:conformsTo, dct:isFormatOf, dct:hasFormat, dct:isVersionOf, dct:hasVersion, dct:replaces, dct:isReplacedBy, dct:references, dct:isReferencedBy, dct:requires, dct:isRequiredBy) or PROV-O properties (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
-        <skos:scopeNote xml:lang="it">Viene utilizzato per associarsi a un&apos;altra risorsa nei casi per i quali la natura della relazione è nota ma non è alcuna delle proprietà fornite dallo standard Dublin Core (dct:hasPart, dct:isPartOf, dct:conformsTo, dct:isFormatOf, dct:hasFormat , dct:isVersionOf, dct:hasVersion, dct:replaces, dct:isReplacedBy, dct:references, dct:isReferencedBy, dct:require, dct:isRequiredBy) o dalle proprietà fornite da PROV-O (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom , prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
+        <skos:scopeNote xml:lang="da">Anvendes til at referere til en anden ressource hvor relationens betydning er kendt men ikke matcher en af de standardiserede egenskaber fra Dublin Core (dcterms:hasPart, dcterms:isPartOf, dcterms:conformsTo, dcterms:isFormatOf, dcterms:hasFormat, dcterms:isVersionOf, dcterms:hasVersion, dcterms:replaces, dcterms:isReplacedBy, dcterms:references, dcterms:isReferencedBy, dcterms:requires, dcterms:isRequiredBy) eller PROV-O-egenskaber (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
+        <skos:scopeNote xml:lang="cs">Použito pro odkazování na jiný zdroj, kde druh vztahu je znám, ale neodpovídá standardním vlastnostem ze slovníku Dublin Core (dcterms:hasPart, dcterms:isPartOf, dcterms:conformsTo, dcterms:isFormatOf, dcterms:hasFormat, dcterms:isVersionOf, dcterms:hasVersion, dcterms:replaces, dcterms:isReplacedBy, dcterms:references, dcterms:isReferencedBy, dcterms:requires, dcterms:isRequiredBy) či slovníku PROV-O (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">Se usa para asociar con otro recurso para el cuál la naturaleza de la relación es conocida pero no es ninguna de las propiedades que provee el estándar Dublin Core (dcterms:hasPart, dcterms:isPartOf, dcterms:conformsTo, dcterms:isFormatOf, dcterms:hasFormat, dcterms:isVersionOf, dcterms:hasVersion, dcterms:replaces, dcterms:isReplacedBy, dcterms:references, dcterms:isReferencedBy, dcterms:requires, dcterms:isRequiredBy) or PROV-O properties (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Used to link to another resource where the nature of the relationship is known but does not match one of the standard Dublin Core properties (dcterms:hasPart, dcterms:isPartOf, dcterms:conformsTo, dcterms:isFormatOf, dcterms:hasFormat, dcterms:isVersionOf, dcterms:hasVersion, dcterms:replaces, dcterms:isReplacedBy, dcterms:references, dcterms:isReferencedBy, dcterms:requires, dcterms:isRequiredBy) or PROV-O properties (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Viene utilizzato per associarsi a un&apos;altra risorsa nei casi per i quali la natura della relazione è nota ma non è alcuna delle proprietà fornite dallo standard Dublin Core (dcterms:hasPart, dcterms:isPartOf, dcterms:conformsTo, dcterms:isFormatOf, dcterms:hasFormat , dcterms:isVersionOf, dcterms:hasVersion, dcterms:replaces, dcterms:isReplacedBy, dcterms:references, dcterms:isReferencedBy, dcterms:require, dcterms:isRequiredBy) o dalle proprietà fornite da PROV-O (prov:wasDerivedFrom, prov:wasInfluencedBy, prov:wasQuotedFrom , prov:wasRevisionOf, prov:hadPrimarySource, prov:alternateOf, prov:specializationOf).</skos:scopeNote>
     </owl:ObjectProperty>
     
 
@@ -1754,6 +2007,31 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     
 
 
+    <!-- http://www.w3.org/ns/dcat#resource -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#resource">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Catalog"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#Resource"/>
+        <rdfs:comment xml:lang="en">A resource that is listed in the catalog.</rdfs:comment>
+        <rdfs:comment xml:lang="it">Una risorsa elencata nel catalogo.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+        <rdfs:label xml:lang="en">resource</rdfs:label>
+        <rdfs:label xml:lang="it">risorsa</rdfs:label>
+        <skos:changeNote xml:lang="en">New property added in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 3.</skos:changeNote>
+        <skos:definition xml:lang="en">A resource that is listed in the catalog.</skos:definition>
+        <skos:definition xml:lang="it">Una risorsa elencata nel catalogo.</skos:definition>
+        <skos:editorialNote xml:lang="en">Status: English Definition text modified by DCAT 3 revision team, translations pending.</skos:editorialNote>
+        <skos:scopeNote xml:lang="it">Questo è il predicate più generale per indicare l&apos;appartenenza di una risorsa a un catalogo. Si raccomanda l&apos;uso di una proprietà più specifica, quando disponibile.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">See also:	Sub-properties of dcat:resource in particular dcat:dataset, dcat:catalog, dcat:service.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This is the most general predicate for membership of a catalog. Use of a more specific sub-property is recommended when available.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Vd. anche: Le sottoproprietà di dcat:resource, in particolare: dcat:dataset, dcat:catalog, dcat:service.</skos:scopeNote>
+    </owl:ObjectProperty>
+    
+
+
     <!-- http://www.w3.org/ns/dcat#servesDataset -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#servesDataset">
@@ -1764,6 +2042,7 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:comment xml:lang="cs">Kolekce dat, kterou je tato Datová služba schopna poskytnout.</rdfs:comment>
         <rdfs:comment xml:lang="es">Una colección de datos que este Servicio de Datos puede distribuir.</rdfs:comment>
         <rdfs:comment xml:lang="it">Una raccolta di dati che questo DataService può distribuire.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="da">datatjeneste for datasæt</rdfs:label>
         <rdfs:label xml:lang="cs">poskytuje datovou sadu</rdfs:label>
         <rdfs:label xml:lang="es">provee conjunto de datos</rdfs:label>
@@ -1772,10 +2051,10 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <skos:altLabel xml:lang="da">distribuerer</skos:altLabel>
         <skos:altLabel xml:lang="da">ekspederer</skos:altLabel>
         <skos:altLabel xml:lang="da">udstiller</skos:altLabel>
-        <skos:changeNote xml:lang="en">New property in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà in DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New property in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà in DCAT 2.</skos:changeNote>
         <skos:definition xml:lang="en">A collection of data that this DataService can distribute.</skos:definition>
         <skos:definition xml:lang="da">En samling af data som denne datatjeneste kan distribuere.</skos:definition>
         <skos:definition xml:lang="cs">Kolekce dat, kterou je tato Datová služba schopna poskytnout.</skos:definition>
@@ -1788,28 +2067,32 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     <!-- http://www.w3.org/ns/dcat#service -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#service">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/dcat#resource"/>
         <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Catalog"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/dcat#DataService"/>
-        <rdfs:comment xml:lang="en">A site or endpoint that is listed in the catalog.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A service that is listed in the catalog.</rdfs:comment>
         <rdfs:comment xml:lang="da">Et websted eller et endpoint som er opført i kataloget.</rdfs:comment>
         <rdfs:comment xml:lang="cs">Umístění či přístupový bod registrovaný v katalogu.</rdfs:comment>
         <rdfs:comment xml:lang="es">Un sitio o &apos;endpoint&apos; que está listado en el catálogo.</rdfs:comment>
         <rdfs:comment xml:lang="it">Un sito o endpoint elencato nel catalogo.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="da">datatjeneste</rdfs:label>
         <rdfs:label xml:lang="en">service</rdfs:label>
         <rdfs:label xml:lang="es">servicio</rdfs:label>
         <rdfs:label xml:lang="it">servizio</rdfs:label>
         <rdfs:label xml:lang="cs">služba</rdfs:label>
         <skos:altLabel xml:lang="da">har datatjeneste</skos:altLabel>
-        <skos:changeNote xml:lang="en">New property added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva propiedad añadida en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.0.</skos:changeNote>
-        <skos:definition xml:lang="en">A site or endpoint that is listed in the catalog.</skos:definition>
+        <skos:altLabel xml:lang="en">has service</skos:altLabel>
+        <skos:changeNote xml:lang="en">New property added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad añadida en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.</skos:changeNote>
+        <skos:definition xml:lang="en">A service that is listed in the catalog.</skos:definition>
         <skos:definition xml:lang="da">Et websted eller et endpoint som er opført i kataloget.</skos:definition>
         <skos:definition xml:lang="cs">Umístění či přístupový bod registrovaný v katalogu.</skos:definition>
         <skos:definition xml:lang="es">Un sitio o &apos;endpoint&apos; que está listado en el catálogo.</skos:definition>
         <skos:definition xml:lang="it">Un sito o endpoint elencato nel catalogo.</skos:definition>
+        <skos:editorialNote xml:lang="en">Status: English Definition text modified by DCAT 3 revision team, translations pending.</skos:editorialNote>
     </owl:ObjectProperty>
     
 
@@ -1817,7 +2100,6 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
     <!-- http://www.w3.org/ns/dcat#theme -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/dcat#theme">
-        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:comment xml:lang="en">A main category of the resource. A resource can have multiple themes.</rdfs:comment>
         <rdfs:comment xml:lang="da">Et centralt emne for ressourcen. En ressource kan have flere centrale emner.</rdfs:comment>
         <rdfs:comment xml:lang="cs">Hlavní téma zdroje. Zdroj může mít více témat.</rdfs:comment>
@@ -1847,12 +2129,12 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <skos:definition xml:lang="el">Η κύρια κατηγορία του συνόλου δεδομένων. Ένα σύνολο δεδομένων δύναται να έχει πολλαπλά θέματα.</skos:definition>
         <skos:definition xml:lang="ar">التصنيف الرئيسي لقائمة البيانات. قائمة البيانات يمكن أن تملك أكثر من تصنيف رئيسي واحد.</skos:definition>
         <skos:definition xml:lang="ja">データセットの主要カテゴリー。データセットは複数のテーマを持つことができます。</skos:definition>
-        <skos:editorialNote xml:lang="en">Status: English Definition text modified by DCAT revision team, all except for Italian and Czech translations are pending.</skos:editorialNote>
+        <skos:editorialNote xml:lang="en">Status: English Definition text  modified by DCAT revision team, all except for Italian and Czech translations are pending. Scope note has changed and its translations should be updated</skos:editorialNote>
         <skos:scopeNote xml:lang="es">El conjunto de skos:Concepts utilizados para categorizar los recursos están organizados en un skos:ConceptScheme que describe todas las categorías y sus relaciones en el catálogo.</skos:scopeNote>
         <skos:scopeNote xml:lang="it">Il set di concetti skos usati per categorizzare le risorse sono organizzati in skos:ConceptScheme che descrive tutte le categorie e le loro relazioni nel catalogo.</skos:scopeNote>
         <skos:scopeNote xml:lang="cs">Sada instancí třídy skos:Concept použitá pro kategorizaci zdrojů je organizována do schématu konceptů skos:ConceptScheme, které popisuje všechny kategorie v katalogu a jejich vztahy.</skos:scopeNote>
         <skos:scopeNote xml:lang="da">Samlingen af begreber (skos:Concept) der anvendes til at emneinddele ressourcer organiseres i et begrebssystem (skos:ConceptScheme) som beskriver alle emnerne og deres relationer i kataloget.</skos:scopeNote>
-        <skos:scopeNote xml:lang="en">The set of skos:Concepts used to categorize the resources are organized in a skos:ConceptScheme describing all the categories and their relations in the catalog.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">The set of themes used to categorize the resources are organized in a skos:ConceptScheme, skos:Collection, owl:Ontology or similar, describing all the categories and their relations in the catalog.</skos:scopeNote>
         <skos:scopeNote xml:lang="fr">Un ensemble de skos:Concepts utilisés pour catégoriser les ressources sont organisés en un skos:ConceptScheme décrivant toutes les catégories et ses relations dans le catalogue.</skos:scopeNote>
         <skos:scopeNote xml:lang="el">Το σετ των skos:Concepts που χρησιμοποιείται για να κατηγοριοποιήσει τα σύνολα δεδομένων είναι οργανωμένο εντός ενός skos:ConceptScheme που περιγράφει όλες τις κατηγορίες και τις σχέσεις αυτών στον κατάλογο.</skos:scopeNote>
         <skos:scopeNote xml:lang="ja">データセットを分類するために用いられるskos:Conceptの集合は、カタログのすべてのカテゴリーとそれらの関係を記述しているskos:ConceptSchemeで組織化されます。</skos:scopeNote>
@@ -1902,6 +2184,12 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <skos:scopeNote xml:lang="es">Se recomienda que la taxonomía se organice como un skos:ConceptScheme, skos:Collection, owl:Ontology o similar, los cuáles permiten que cada miembro se denote con una IRI y se publique como datos enlazados.</skos:scopeNote>
         <skos:scopeNote xml:lang="it">Si raccomanda che la tassonomia sia organizzata in uno skos:ConceptScheme, skos:Collection, owl:Ontology o simili, che permette ad ogni membro di essere indicato da un IRI e pubblicato come linked-data.</skos:scopeNote>
     </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/hasPolicy -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/odrl/2/hasPolicy"/>
     
 
 
@@ -3084,8 +3372,9 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
     <owl:ObjectProperty rdf:about="http://xmlns.com/foaf/0.1/primaryTopic">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="http://xmlns.com/foaf/0.1/Document"/>
+        <rdfs:comment xml:lang="es">Este axioma se necesita de manera que Protege cargue DCAT 3 sin problemas.</rdfs:comment>
         <rdfs:comment>The primary topic of some page or document.</rdfs:comment>
-        <rdfs:comment>This axiom needed so that Protege loads DCAT2 without errors.</rdfs:comment>
+        <rdfs:comment xml:lang="en">This axiom needed so that Protege loads DCAT 3 without errors.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://xmlns.com/foaf/0.1/"/>
         <rdfs:label>primary topic</rdfs:label>
         <ns:term_status>stable</ns:term_status>
@@ -3234,12 +3523,55 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
     
 
 
+    <!-- https://w3id.org/dpv#hasPersonalData -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/dpv#hasPersonalData">
+        <rdfs:comment>Indicates association with Personal Data. Defined by the Data Privacy Vocabulary (DPV).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/dpv#"/>
+        <rdfs:label>has personal data</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/ejp-rd/vocabulary#populationCoverage -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ejp-rd/vocabulary#populationCoverage">
+        <rdfs:subPropertyOf rdf:resource="https://schema.org/populationType"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/ejp-rd/vocabulary#Biobank"/>
+                    <rdf:Description rdf:about="https://w3id.org/ejp-rd/vocabulary#PatientRegistry"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://semanticscience.org/resource/SIO_001166"/>
+        <rdfs:comment>The reach of the population that a Biobank or Patient Registry covers, given as an annotation whose label is one of National, International, Regional or European.</rdfs:comment>
+        <rdfs:label>populationCoverage</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://w3id.org/ejp-rd/vocabulary#vpConnection -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/ejp-rd/vocabulary#vpConnection">
-        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Resource"/>
-        <rdfs:range rdf:resource="https://w3id.org/ejp-rd/vocabulary#VPInvisible"/>
-        <rdfs:comment>the property linking a resource to an indication of its willingness to be indexed by the VP</rdfs:comment>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Distribution"/>
+                    <rdf:Description rdf:about="http://www.w3.org/ns/dcat#Resource"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/ejp-rd/vocabulary#VPDiscoverable"/>
+                    <rdf:Description rdf:about="https://w3id.org/ejp-rd/vocabulary#VPInvisible"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+        <rdfs:comment>Links a resource to its visibility on the ERDERA Virtual Platform (VP): VPDiscoverable to be listed by the VP, VPInvisible to be hidden from it. Used on all ERDERA resources and on Distributions.</rdfs:comment>
         <rdfs:label>vpConnection</rdfs:label>
     </owl:ObjectProperty>
     
@@ -3333,15 +3665,83 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
     
 
 
-    <!-- http://www.w3.org/2006/vcard/ns#hasEmail -->
+    <!-- http://www.w3.org/ns/dcat#byteSize -->
 
-    <owl:DatatypeProperty rdf:about="http://www.w3.org/2006/vcard/ns#hasEmail"/>
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#byteSize">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/dcat#Distribution"/>
+        <rdfs:comment xml:lang="es">El tamaño de una distribución en bytes.</rdfs:comment>
+        <rdfs:comment xml:lang="it">La dimensione di una distribuzione in byte.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">La taille de la distribution en octects</rdfs:comment>
+        <rdfs:comment xml:lang="da">Størrelsen af en distributionen angivet i bytes.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The size of a distribution in bytes.</rdfs:comment>
+        <rdfs:comment xml:lang="cs">Velikost distribuce v bajtech.</rdfs:comment>
+        <rdfs:comment xml:lang="el">Το μέγεθος μιας διανομής σε bytes.</rdfs:comment>
+        <rdfs:comment xml:lang="ar">الحجم بالبايتات </rdfs:comment>
+        <rdfs:comment xml:lang="ja">バイトによる配信のサイズ。</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/TR/vocab-dcat/"/>
+        <rdfs:label xml:lang="en">byte size</rdfs:label>
+        <rdfs:label xml:lang="da">bytestørrelse</rdfs:label>
+        <rdfs:label xml:lang="it">dimensione in byte</rdfs:label>
+        <rdfs:label xml:lang="fr">taille en octects</rdfs:label>
+        <rdfs:label xml:lang="es">tamaño en bytes</rdfs:label>
+        <rdfs:label xml:lang="cs">velikost v bajtech</rdfs:label>
+        <rdfs:label xml:lang="el">μέγεθος σε bytes</rdfs:label>
+        <rdfs:label xml:lang="ar">الحجم بالبايت</rdfs:label>
+        <rdfs:label xml:lang="ja">バイト・サイズ</rdfs:label>
+        <skos:definition xml:lang="es">El tamaño de una distribución en bytes.</skos:definition>
+        <skos:definition xml:lang="it">La dimensione di una distribuzione in byte.</skos:definition>
+        <skos:definition xml:lang="fr">La taille de la distribution en octects.</skos:definition>
+        <skos:definition xml:lang="da">Størrelsen af en distribution angivet i bytes.</skos:definition>
+        <skos:definition xml:lang="en">The size of a distribution in bytes.</skos:definition>
+        <skos:definition xml:lang="cs">Velikost distribuce v bajtech.</skos:definition>
+        <skos:definition xml:lang="el">Το μέγεθος μιας διανομής σε bytes.</skos:definition>
+        <skos:definition xml:lang="ar">الحجم بالبايتات </skos:definition>
+        <skos:definition xml:lang="ja">バイトによる配信のサイズ。</skos:definition>
+        <skos:scopeNote xml:lang="da">Bytestørrelsen kan approximeres hvis den præcise størrelse ikke er kendt. Værdien af dcat:byteSize bør angives som xsd:decimal.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">El tamaño en bytes puede ser aproximado cuando se desconoce el tamaño exacto. El valor literal de dcat:byteSize debe tener tipo &apos;xsd:decimal&apos;.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">La dimensione in byte può essere approssimata quando non si conosce la dimensione precisa. Il valore di dcat:byteSize dovrebbe essere espresso come un xsd:decimal.</skos:scopeNote>
+        <skos:scopeNote xml:lang="fr">La taille en octects peut être approximative lorsque l&apos;on ignore la taille réelle. La valeur littérale de dcat:byteSize doit être de type xsd:decimal.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">The size in bytes can be approximated when the precise size is not known. The literal value of dcat:byteSize should by typed as xsd:decimal.</skos:scopeNote>
+        <skos:scopeNote xml:lang="cs">Velikost v bajtech může být přibližná, pokud její přesná hodnota není známa. Literál s hodnotou dcat:byteSize by měl mít datový typ xsd:decimal.</skos:scopeNote>
+        <skos:scopeNote xml:lang="el">Το μέγεθος σε bytes μπορεί να προσεγγιστεί όταν η ακριβής τιμή δεν είναι γνωστή. Η τιμή της dcat:byteSize θα πρέπει να δίνεται με τύπο δεδομένων xsd:decimal.</skos:scopeNote>
+        <skos:scopeNote xml:lang="ar">الحجم يمكن أن يكون تقريبي إذا كان الحجم الدقيق غير معروف</skos:scopeNote>
+        <skos:scopeNote xml:lang="ja">正確なサイズが不明である場合、サイズは、バイトによる近似値を示すことができます。</skos:scopeNote>
+    </owl:DatatypeProperty>
     
 
 
-    <!-- http://www.w3.org/2006/vcard/ns#hasTelephone -->
+    <!-- http://www.w3.org/ns/dcat#keyword -->
 
-    <owl:DatatypeProperty rdf:about="http://www.w3.org/2006/vcard/ns#hasTelephone"/>
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#keyword">
+        <rdfs:comment xml:lang="en">A keyword or tag describing a resource.</rdfs:comment>
+        <rdfs:comment xml:lang="da">Et nøgleord eller tag til beskrivelse af en ressource.</rdfs:comment>
+        <rdfs:comment xml:lang="cs">Klíčové slovo nebo značka popisující zdroj.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Un mot-clé ou étiquette décrivant une ressource.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Una palabra clave o etiqueta que describe un recurso.</rdfs:comment>
+        <rdfs:comment xml:lang="it">Una parola chiave o un&apos;etichetta per descrivere la risorsa.</rdfs:comment>
+        <rdfs:comment xml:lang="el">Μία λέξη-κλειδί ή μία ετικέτα που περιγράφει το σύνολο δεδομένων.</rdfs:comment>
+        <rdfs:comment xml:lang="ar">كلمة  مفتاحيه توصف قائمة البيانات</rdfs:comment>
+        <rdfs:comment xml:lang="ja">データセットを記述しているキーワードまたはタグ。</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/TR/vocab-dcat/"/>
+        <rdfs:label xml:lang="en">keyword</rdfs:label>
+        <rdfs:label xml:lang="cs">klíčové slovo</rdfs:label>
+        <rdfs:label xml:lang="fr">mot-clés </rdfs:label>
+        <rdfs:label xml:lang="da">nøgleord</rdfs:label>
+        <rdfs:label xml:lang="es">palabra clave</rdfs:label>
+        <rdfs:label xml:lang="it">parola chiave</rdfs:label>
+        <rdfs:label xml:lang="el">λέξη-κλειδί</rdfs:label>
+        <rdfs:label xml:lang="ar">كلمة  مفتاحية </rdfs:label>
+        <rdfs:label xml:lang="ja">キーワード/タグ</rdfs:label>
+        <skos:definition xml:lang="en">A keyword or tag describing a resource.</skos:definition>
+        <skos:definition xml:lang="da">Et nøgleord eller tag til beskrivelse af en ressource.</skos:definition>
+        <skos:definition xml:lang="cs">Klíčové slovo nebo značka popisující zdroj.</skos:definition>
+        <skos:definition xml:lang="fr">Un mot-clé ou étiquette décrivant une ressource.</skos:definition>
+        <skos:definition xml:lang="es">Una palabra clave o etiqueta que describe un recurso.</skos:definition>
+        <skos:definition xml:lang="it">Una parola chiave o un&apos;etichetta per descrivere la risorsa.</skos:definition>
+        <skos:definition xml:lang="el">Μία λέξη-κλειδί ή μία ετικέτα που περιγράφει το σύνολο δεδομένων.</skos:definition>
+        <skos:definition xml:lang="ar">كلمة  مفتاحيه توصف قائمة البيانات</skos:definition>
+        <skos:definition xml:lang="ja">データセットを記述しているキーワードまたはタグ。</skos:definition>
+    </owl:DatatypeProperty>
     
 
 
@@ -3355,17 +3755,18 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
         <rdfs:comment xml:lang="cs">minimální prostorový rozestup rozeznatelný v datové sadě, měřeno v metrech.</rdfs:comment>
         <rdfs:comment xml:lang="es">mínima separacíon espacial disponible en un conjunto de datos, medida en metros.</rdfs:comment>
         <rdfs:comment xml:lang="it">separazione spaziale minima risolvibile in un set di dati, misurata in metri.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="da">geografisk opløsning (meter)</rdfs:label>
         <rdfs:label xml:lang="cs">prostorové rozlišení (metry)</rdfs:label>
         <rdfs:label xml:lang="es">resolución espacial (metros)</rdfs:label>
-        <rdfs:label xml:lang="it">risoluzione spaziale (metros)</rdfs:label>
+        <rdfs:label xml:lang="it">risoluzione spaziale (metri)</rdfs:label>
         <rdfs:label xml:lang="en-us">spatial resolution (meters)</rdfs:label>
         <rdfs:label xml:lang="en-gb">spatial resolution (metres)</rdfs:label>
-        <skos:changeNote xml:lang="en">New property added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva propiedad añadida en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="da">Ny genskab tilføjet i DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New property added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad añadida en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny genskab tilføjet i DCAT 2.</skos:changeNote>
         <skos:definition xml:lang="da">mindste geografiske afstand som kan resolveres i et datasæt, målt i meter.</skos:definition>
         <skos:definition xml:lang="en-us">minimum spatial separation resolvable in a dataset, measured in meters.</skos:definition>
         <skos:definition xml:lang="en-gb">minimum spatial separation resolvable in a dataset, measured in metres.</skos:definition>
@@ -3398,15 +3799,16 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
         <rdfs:comment xml:lang="cs">minimální doba trvání rozlišitelná v datové sadě.</rdfs:comment>
         <rdfs:comment xml:lang="it">periodo di tempo minimo risolvibile in un set di dati.</rdfs:comment>
         <rdfs:comment xml:lang="es">período de tiempo mínimo en el conjunto de datos.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="es">resolución temporal</rdfs:label>
         <rdfs:label xml:lang="it">risoluzione temporale</rdfs:label>
         <rdfs:label xml:lang="en">temporal resolution</rdfs:label>
         <rdfs:label xml:lang="da">tidslig opløsning</rdfs:label>
         <rdfs:label xml:lang="cs">časové rozlišení</rdfs:label>
-        <skos:changeNote xml:lang="en">New property added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva propiedad añadida en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New property added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad añadida en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 2.</skos:changeNote>
         <skos:definition xml:lang="da">mindste tidsperiode der kan resolveres i datasættet.</skos:definition>
         <skos:definition xml:lang="en">minimum time period resolvable in a dataset.</skos:definition>
         <skos:definition xml:lang="cs">minimální doba trvání rozlišitelná v datové sadě.</skos:definition>
@@ -3425,6 +3827,31 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
         <skos:scopeNote xml:lang="cs">Různá časová rozlišení mohou být poskytována jako různé distribuce datové sady.</skos:scopeNote>
         <skos:scopeNote xml:lang="it">Se il set di dati è una serie temporale, questo dovrebbe corrispondere alla spaziatura degli elementi della serie. Per altri tipi di set di dati, questa proprietà di solito indica la più piccola differenza di tempo tra gli elementi nel set di dati.</skos:scopeNote>
         <skos:scopeNote xml:lang="es">Si el conjunto de datos es una serie temporal, debe corresponder al espaciado de los elementos de la serie. Para otro tipo de conjuntos de datos, esta propiedad indicará usualmente la menor diferencia de tiempo entre elementos en el dataset.</skos:scopeNote>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#version -->
+
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#version">
+        <rdfs:comment xml:lang="es">El indicador de versión (nombre o identificador) del recurso.</rdfs:comment>
+        <rdfs:comment xml:lang="it">L&apos;indicatore di versione (un nome o un identificatore) di una risorsa.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The version indicator (name or identifier) of a resource.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+        <rdfs:label xml:lang="en">version</rdfs:label>
+        <rdfs:label xml:lang="it">versione</rdfs:label>
+        <rdfs:label xml:lang="es">versión</rdfs:label>
+        <skos:changeNote xml:lang="en">New property added in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová vlastnost přidaná ve verzi DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva propiedad agregada in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova proprietà aggiunta in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny egenskab tilføjet i DCAT 3.</skos:changeNote>
+        <skos:definition xml:lang="es">El indicador de versión (nombre o identificador) del recurso.</skos:definition>
+        <skos:definition xml:lang="it">L&apos;indicatore di versione (un nome o un identificatore) di una risorsa</skos:definition>
+        <skos:definition xml:lang="en">The version indicator (name or identifier) of a resource.</skos:definition>
+        <skos:scopeNote xml:lang="en">DCAT does not prescribe how a version name / identifier should be specified, and refers for guidance to [DWBP]&apos;s Best Practice 7: Provide a version indicator.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">DCAT no prescribe cómo especificar el nombre or identificador de una versión, y como guía sugiere leer las práctica 7 en [DWBP] sobre cómo proveer un indicador de versión</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">DCAT non prescrive come un nome o identificatore di versione dovrebbe essere specificato, e fa riferimento alle linee guida indicate in [DWBP] Best Practice 7: Provide a version indicator.</skos:scopeNote>
     </owl:DatatypeProperty>
     
 
@@ -3643,6 +4070,17 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
     
 
 
+    <!-- http://xmlns.com/foaf/0.1/name -->
+
+    <owl:DatatypeProperty rdf:about="http://xmlns.com/foaf/0.1/name">
+        <rdfs:comment>A name for some thing.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://xmlns.com/foaf/0.1/"/>
+        <rdfs:label>name</rdfs:label>
+        <ns:term_status>testing</ns:term_status>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- http://xmlns.com/foaf/0.1/plan -->
 
     <owl:DatatypeProperty rdf:about="http://xmlns.com/foaf/0.1/plan">
@@ -3706,12 +4144,6 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
     <!-- https://w3id.org/ejp-rd/vocabulary#personalData -->
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/ejp-rd/vocabulary#personalData"/>
-    
-
-
-    <!-- https://w3id.org/ejp-rd/vocabulary#populationCoverage -->
-
-    <owl:DatatypeProperty rdf:about="https://w3id.org/ejp-rd/vocabulary#populationCoverage"/>
     
 
 
@@ -4066,6 +4498,18 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
     </owl:Class>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000602"/>
+        <owl:annotatedTarget>(forall (x) (if (Continuant x) (Entity x))) // axiom label in BFO2 CLIF: [008-002] </owl:annotatedTarget>
+        <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/008-002"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000602"/>
+        <owl:annotatedTarget>(forall (x) (if (Material Entity x) (exists (t) (and (TemporalRegion t) (existsAt x t))))) // axiom label in BFO2 CLIF: [011-002] </owl:annotatedTarget>
+        <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/011-002"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
         <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000116"/>
         <owl:annotatedTarget xml:lang="en">Continuant doesn&apos;t have a closure axiom because the subclasses don&apos;t necessarily exhaust all possibilites. For example, in an expansion involving bringing in some of Ceuster&apos;s other portions of reality, questions are raised as to whether universals are continuants</owl:annotatedTarget>
         <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/0000007"/>
@@ -4106,18 +4550,6 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
         <owl:annotatedTarget>(forall (x y) (if (and (Continuant x) (exists (t) (hasContinuantPartOfAt y x t))) (Continuant y))) // axiom label in BFO2 CLIF: [126-001] </owl:annotatedTarget>
         <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/126-001"/>
     </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
-        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000602"/>
-        <owl:annotatedTarget>(forall (x) (if (Continuant x) (Entity x))) // axiom label in BFO2 CLIF: [008-002] </owl:annotatedTarget>
-        <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/008-002"/>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
-        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000602"/>
-        <owl:annotatedTarget>(forall (x) (if (Material Entity x) (exists (t) (and (TemporalRegion t) (existsAt x t))))) // axiom label in BFO2 CLIF: [011-002] </owl:annotatedTarget>
-        <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/011-002"/>
-    </owl:Axiom>
     
 
 
@@ -4145,6 +4577,7 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
         <obo:IAO_0000602>(forall (x t) (if (IndependentContinuant x) (exists (r) (and (SpatialRegion r) (locatedInAt x r t))))) // axiom label in BFO2 CLIF: [134-001] </obo:IAO_0000602>
         <obo:IAO_0000602>(forall (x t) (if (and (IndependentContinuant x) (existsAt x t)) (exists (y) (and (Entity y) (specificallyDependsOnAt y x t))))) // axiom label in BFO2 CLIF: [018-002] </obo:IAO_0000602>
         <obo:IAO_0000602>(iff (IndependentContinuant a) (and (Continuant a) (not (exists (b t) (specificallyDependsOnAt a b t))))) // axiom label in BFO2 CLIF: [017-002] </obo:IAO_0000602>
+        <rdfs:comment xml:lang="en">A continuant that is a bearer of quality and realizable entity entities, in which other entities inhere and which itself cannot inhere in anything.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
         <rdfs:label xml:lang="en">independent continuant</rdfs:label>
     </owl:Class>
@@ -4208,6 +4641,12 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
     </owl:Class>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000016"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000600"/>
+        <owl:annotatedTarget xml:lang="en">b is a disposition means: b is a realizable entity &amp; b’s bearer is some material entity &amp; b is such that if it ceases to exist, then its bearer is physically changed, &amp; b’s realization occurs when and because this bearer is in some special physical circumstances, &amp; this realization occurs in virtue of the bearer’s physical make-up. (axiom label in BFO2 Reference: [062-002])</owl:annotatedTarget>
+        <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/062-002"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000016"/>
         <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000601"/>
         <owl:annotatedTarget xml:lang="en">If b is a realizable entity then for all t at which b exists, b s-depends_on some material entity at t. (axiom label in BFO2 Reference: [063-002])</owl:annotatedTarget>
         <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/063-002"/>
@@ -4222,12 +4661,6 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
         <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000016"/>
         <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000602"/>
         <owl:annotatedTarget>(forall (x) (if (Disposition x) (and (RealizableEntity x) (exists (y) (and (MaterialEntity y) (bearerOfAt x y t)))))) // axiom label in BFO2 CLIF: [062-002] </owl:annotatedTarget>
-        <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/062-002"/>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/BFO_0000016"/>
-        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000600"/>
-        <owl:annotatedTarget xml:lang="en">b is a disposition means: b is a realizable entity &amp; b’s bearer is some material entity &amp; b is such that if it ceases to exist, then its bearer is physically changed, &amp; b’s realization occurs when and because this bearer is in some special physical circumstances, &amp; this realization occurs in virtue of the bearer’s physical make-up. (axiom label in BFO2 Reference: [062-002])</owl:annotatedTarget>
         <obo:IAO_0010000 rdf:resource="http://purl.obolibrary.org/obo/bfo/axiom/062-002"/>
     </owl:Axiom>
     
@@ -4347,6 +4780,7 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
         <obo:IAO_0000115 xml:lang="en">b is a specifically dependent continuant = Def. b is a continuant &amp; there is some independent continuant c which is not a spatial region and which is such that b s-depends_on c at every time t during the course of b’s existence. (axiom label in BFO2 Reference: [050-003])</obo:IAO_0000115>
         <obo:IAO_0000116 xml:lang="en">Specifically dependent continuant doesn&apos;t have a closure axiom because the subclasses don&apos;t necessarily exhaust all possibilites. We&apos;re not sure what else will develop here, but for example there are questions such as what are promises, obligation, etc.</obo:IAO_0000116>
         <obo:IAO_0000602>(iff (SpecificallyDependentContinuant a) (and (Continuant a) (forall (t) (if (existsAt a t) (exists (b) (and (IndependentContinuant b) (not (SpatialRegion b)) (specificallyDependsOnAt a b t))))))) // axiom label in BFO2 CLIF: [050-003] </obo:IAO_0000602>
+        <rdfs:comment xml:lang="en">A continuant that inheres in or is borne by other entities. Every instance of A requires some specific instance of B which must always be the same.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
         <rdfs:label xml:lang="en">specifically dependent continuant</rdfs:label>
     </owl:Class>
@@ -4418,6 +4852,7 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
         <obo:IAO_0000112 xml:lang="en">the sequence of this protein molecule; the sequence that is a copy thereof in that protein molecule.</obo:IAO_0000112>
         <obo:IAO_0000115 xml:lang="en">b is a generically dependent continuant = Def. b is a continuant that g-depends_on one or more other entities. (axiom label in BFO2 Reference: [074-001])</obo:IAO_0000115>
         <obo:IAO_0000602>(iff (GenericallyDependentContinuant a) (and (Continuant a) (exists (b t) (genericallyDependsOnAt a b t)))) // axiom label in BFO2 CLIF: [074-001] </obo:IAO_0000602>
+        <rdfs:comment xml:lang="en">A continuant that is dependent on one or other independent continuant bearers. For every instance of A requires some instance of (an independent continuant type) B but which instance of B serves can change from time to time.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
         <rdfs:label xml:lang="en">generically dependent continuant</rdfs:label>
     </owl:Class>
@@ -4481,10 +4916,10 @@ http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#term-Revision 23 April 
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/IAO_0000027">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000030"/>
-        <obo:IAO_0000111 xml:lang="en">data item</obo:IAO_0000111>
+        <obo:IAO_0000111 xml:lang="en">data entity</obo:IAO_0000111>
         <obo:IAO_0000112 xml:lang="en">Data items include counts of things, analyte concentrations, and statistical summaries.</obo:IAO_0000112>
         <obo:IAO_0000114 rdf:resource="http://purl.obolibrary.org/obo/IAO_0000125"/>
-        <obo:IAO_0000115 xml:lang="en">An information content entity that is intended to be a truthful statement about something (modulo, e.g., measurement precision or other systematic errors) and is constructed/acquired by a method which reliably tends to produce (approximately) truthful statements.</obo:IAO_0000115>
+        <obo:IAO_0000115 xml:lang="en">An information content entity that is intended to be one or more truthful statement(s) about something (modulo, e.g., measurement precision or other systematic errors) and is constructed/acquired by a method which reliably tends to produce (approximately) truthful statements.</obo:IAO_0000115>
         <obo:IAO_0000116 xml:lang="en">2/2/2009 Alan and Bjoern discussing FACS run output data. This is a data item because it is about the cell population. Each element records an event and is typically further composed a set of measurment data items that record the fluorescent intensity stimulated by one of the lasers.</obo:IAO_0000116>
         <obo:IAO_0000116 xml:lang="en">2009-03-16: data item deliberatly ambiguous: we merged data set and datum to be one entity, not knowing how to define singular versus plural. So data item is more general than datum.</obo:IAO_0000116>
         <obo:IAO_0000116 xml:lang="en">2009-03-16: removed datum as alternative term as datum specifically refers to singular form, and is thus not an exact synonym.</obo:IAO_0000116>
@@ -4500,7 +4935,8 @@ JAR: A data item is an approximately justified approximately true approximate be
         <obo:IAO_0000117 xml:lang="en">PERSON: Chris Stoeckert</obo:IAO_0000117>
         <obo:IAO_0000117 xml:lang="en">PERSON: Jonathan Rees</obo:IAO_0000117>
         <obo:IAO_0000118 xml:lang="en">data</obo:IAO_0000118>
-        <rdfs:label xml:lang="en">data item</rdfs:label>
+        <obo:IAO_0000118 xml:lang="en">data item</obo:IAO_0000118>
+        <rdfs:label xml:lang="en">data entity</rdfs:label>
     </owl:Class>
     
 
@@ -4634,12 +5070,6 @@ Previous. An information content entity is a non-realizable information entity t
     <owl:Class rdf:about="http://purl.org/dc/terms/Agent">
         <owl:equivalentClass rdf:resource="http://xmlns.com/foaf/0.1/Agent"/>
     </owl:Class>
-    
-
-
-    <!-- http://purl.org/dc/terms/Location -->
-
-    <owl:Class rdf:about="http://purl.org/dc/terms/Location"/>
     
 
 
@@ -4874,17 +5304,18 @@ Previous. An information content entity is a non-realizable information entity t
         <rdfs:label xml:lang="el">Κατάλογος</rdfs:label>
         <rdfs:label xml:lang="ar">فهرس قوائم البيانات</rdfs:label>
         <rdfs:label xml:lang="ja">カタログ</rdfs:label>
-        <skos:definition xml:lang="en">A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog).</skos:definition>
-        <skos:definition xml:lang="da">En samling af metadata om ressourcer (fx datasæt og datatjenester i kontekst af et datakatalog).</skos:definition>
-        <skos:definition xml:lang="es">Una colección curada de metadatos sobre recursos (por ejemplo, conjuntos de datos y servicios de datos en el contexto de un catálogo de datos).</skos:definition>
-        <skos:definition xml:lang="it">Una raccolta curata di metadati sulle risorse (ad es. sui dataset e relativi servizi nel contesto di cataloghi di dati).</skos:definition>
+        <skos:definition xml:lang="en">A curated collection of metadata about resources.</skos:definition>
+        <skos:definition xml:lang="da">En samling af metadata om ressourcer.</skos:definition>
+        <skos:definition xml:lang="es">Una colección curada de metadatos sobre recursos.</skos:definition>
+        <skos:definition xml:lang="it">Una raccolta curata di metadati sulle risorse.</skos:definition>
         <skos:definition xml:lang="fr">Une collection élaborée de métadonnées sur les jeux de données.</skos:definition>
         <skos:definition xml:lang="cs">Řízená kolekce metadat o datových sadách a datových službách.</skos:definition>
         <skos:definition xml:lang="el">Μια επιμελημένη συλλογή μεταδεδομένων περί συνόλων δεδομένων.</skos:definition>
         <skos:definition xml:lang="ar">مجموعة من توصيفات قوائم البيانات</skos:definition>
         <skos:definition xml:lang="ja">データ・カタログは、データセットに関するキュレートされたメタデータの集合です。</skos:definition>
-        <skos:editorialNote xml:lang="en">English, Italian, Spanish definitions updated in this revision. Multilingual text not yet updated.</skos:editorialNote>
+        <skos:editorialNote xml:lang="en">Multilingual text not completelly updated. Translations for skos:scopeNote and definitions to doublecheck.</skos:editorialNote>
         <skos:scopeNote xml:lang="en">A web-based data catalog is typically represented as a single instance of this class.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Datasets and data services are examples of resources in the context of a data catalog.</skos:scopeNote>
         <skos:scopeNote xml:lang="da">Et webbaseret datakatalog repræsenteres typisk ved en enkelt instans af denne klasse.</skos:scopeNote>
         <skos:scopeNote xml:lang="it">Normalmente, un catalogo di dati nel web viene rappresentato come una singola istanza di questa classe.</skos:scopeNote>
         <skos:scopeNote xml:lang="es">Normalmente, un catálogo de datos disponible en la web se representa como una única instancia de esta clase.</skos:scopeNote>
@@ -4963,26 +5394,26 @@ Previous. An information content entity is a non-realizable information entity t
         <rdfs:label xml:lang="es">Servicio de datos</rdfs:label>
         <rdfs:label xml:lang="it">Servizio di dati</rdfs:label>
         <skos:altLabel xml:lang="da">Dataservice</skos:altLabel>
-        <skos:changeNote xml:lang="en">New class added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová třída přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva clase añadida en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova classe aggiunta in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="da">Ny klasse tilføjet i DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New class added in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová třída přidaná ve verzi DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva clase añadida en DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova classe aggiunta in DCAT 2.</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny klasse tilføjet i DCAT 2.</skos:changeNote>
         <skos:definition xml:lang="en">A site or end-point providing operations related to the discovery of, access to, or processing functions on, data or related resources.</skos:definition>
         <skos:definition xml:lang="da">Et site eller endpoint der udstiller operationer relateret til opdagelse af, adgang til eller behandlende funktioner på data eller relaterede ressourcer.</skos:definition>
         <skos:definition xml:lang="cs">Umístění či přístupový bod poskytující operace související s hledáním, přistupem k, či výkonem funkcí na datech či souvisejících zdrojích.</skos:definition>
         <skos:definition xml:lang="es">Un sitio o end-point que provee operaciones relacionadas a funciones de descubrimiento, acceso, o procesamiento de datos o recursos relacionados.</skos:definition>
         <skos:definition xml:lang="it">Un sito o end-point che fornisce operazioni relative alla scoperta, all&apos;accesso o all&apos;elaborazione di funzioni su dati o risorse correlate.</skos:definition>
-        <skos:scopeNote xml:lang="da">Datatjenestetypen kan indikeres ved hjælp af egenskaben dct:type. Værdien kan tages fra kontrollerede udfaldsrum såsom INSPIRE spatial data service vocabulary.</skos:scopeNote>
-        <skos:scopeNote xml:lang="cs">Druh služby může být indikován vlastností dct:type. Její hodnota může být z řízeného slovníku, kterým je například slovník typů prostorových datových služeb INSPIRE.</skos:scopeNote>
-        <skos:scopeNote xml:lang="es">El tipo de servicio puede indicarse usando la propiedad dct:type. Su valor puede provenir de un vocabulario controlado, como por ejemplo el vocabulario de servicios de datos espaciales de INSPIRE.</skos:scopeNote>
+        <skos:scopeNote xml:lang="da">Datatjenestetypen kan indikeres ved hjælp af egenskaben dcterms:type. Værdien kan tages fra kontrollerede udfaldsrum såsom INSPIRE spatial data service vocabulary.</skos:scopeNote>
+        <skos:scopeNote xml:lang="cs">Druh služby může být indikován vlastností dcterms:type. Její hodnota může být z řízeného slovníku, kterým je například slovník typů prostorových datových služeb INSPIRE.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">El tipo de servicio puede indicarse usando la propiedad dcterms:type. Su valor puede provenir de un vocabulario controlado, como por ejemplo el vocabulario de servicios de datos espaciales de INSPIRE.</skos:scopeNote>
         <skos:scopeNote xml:lang="da">Hvis en dcat:DataService er bundet til en eller flere specifikke datasæt kan dette indikeres ved hjælp af egenskaben dcat:servesDataset. </skos:scopeNote>
         <skos:scopeNote xml:lang="en">If a dcat:DataService is bound to one or more specified Datasets, they are indicated by the dcat:servesDataset property.</skos:scopeNote>
-        <skos:scopeNote xml:lang="it">Il tipo di servizio può essere indicato usando la proprietà dct:type. Il suo valore può essere preso da un vocabolario controllato come il vocabolario dei tipi di servizi per dati spaziali di INSPIRE.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Il tipo di servizio può essere indicato usando la proprietà dcterms:type. Il suo valore può essere preso da un vocabolario controllato come il vocabolario dei tipi di servizi per dati spaziali di INSPIRE.</skos:scopeNote>
         <skos:scopeNote xml:lang="cs">Pokud je dcat:DataService navázána na jednu či více Datových sad, jsou tyto indikovány vlstností dcat:servesDataset.</skos:scopeNote>
         <skos:scopeNote xml:lang="it">Se un dcat:DataService è associato a uno o più Dataset specificati, questi sono indicati dalla proprietà dcat:serveDataset.</skos:scopeNote>
         <skos:scopeNote xml:lang="es">Si un dcat:DataService está asociado con uno o más conjuntos de datos especificados, dichos conjuntos de datos pueden indicarse con la propiedad dcat:servesDataset.</skos:scopeNote>
-        <skos:scopeNote xml:lang="en">The kind of service can be indicated using the dct:type property. Its value may be taken from a controlled vocabulary such as the INSPIRE spatial data service type vocabulary.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">The kind of service can be indicated using the dcterms:type property. Its value may be taken from a controlled vocabulary such as the INSPIRE spatial data service type vocabulary.</skos:scopeNote>
     </owl:Class>
     
 
@@ -5017,7 +5448,7 @@ Previous. An information content entity is a non-realizable information entity t
         <skos:changeNote xml:lang="en">2018-02 - subclass of dctype:Dataset removed because scope of dcat:Dataset includes several other types from the dctype vocabulary.</skos:changeNote>
         <skos:changeNote xml:lang="da">2018-02 - subklasse af dctype:Dataset fjernet da scope af dcat:Dataset omfatter flere forskellige typer fra dctype-vokabularet.</skos:changeNote>
         <skos:definition xml:lang="ja">1つのエージェントによって公開またはキュレートされ、1つ以上の形式でアクセスまたはダウンロードできるデータの集合。</skos:definition>
-        <skos:definition xml:lang="en">A collection of data, published or curated by a single source, and available for access or download in one or more represenations.</skos:definition>
+        <skos:definition xml:lang="en">A collection of data, published or curated by a single source, and available for access or download in one or more representations.</skos:definition>
         <skos:definition xml:lang="da">En samling a data, udgivet eller udvalgt og arrangeret af en enkelt kilde og som der er adgang til i en eller flere repræsentationer.</skos:definition>
         <skos:definition xml:lang="cs">Kolekce dat poskytovaná či řízená jedním zdrojem, která je k dispozici pro přístup či stažení v jednom či více formátech.</skos:definition>
         <skos:definition xml:lang="it">Raccolta di dati, pubblicati o curati da un&apos;unica fonte, disponibili per l&apos;accesso o il download in uno o più formati.</skos:definition>
@@ -5042,6 +5473,83 @@ Previous. An information content entity is a non-realizable information entity t
     
 
 
+    <!-- http://www.w3.org/ns/dcat#DatasetSeries -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/dcat#DatasetSeries">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <rdfs:comment xml:lang="en">A collection of datasets that are published separately, but share some characteristics that group them.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Una colección de conjuntos de datos publicados por separado, pero que comparten características que los agrupan.</rdfs:comment>
+        <rdfs:comment xml:lang="it">Una collezione di dataset che sono pubblicati separatamente, ma che condividono caratteristiche che li rendono parte di uno stesso gruppo.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-3/"/>
+        <rdfs:label xml:lang="en">Dataset series</rdfs:label>
+        <rdfs:label xml:lang="es">Serie de conjuntos de datos</rdfs:label>
+        <rdfs:label xml:lang="it">Serie di dataset</rdfs:label>
+        <skos:changeNote xml:lang="en">New class added in DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová třída přidaná ve verzi DCAT 3</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva clase agregada en DCAT 3.</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova classe aggiunta in DCAT 3</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny klasse tilføjet i DCAT 3</skos:changeNote>
+        <skos:definition xml:lang="en">A collection of datasets that are published separately, but share some common characteristics that groups them.</skos:definition>
+        <skos:definition xml:lang="es">Una colección de conjuntos de datos publicados por separado, pero que comparten características comunes que los agrupan.</skos:definition>
+        <skos:definition xml:lang="it">Una collezione di dataset che sono pubblicati separatamente, ma che condividono caratteristiche che li rendono parte di uno stesso gruppo.</skos:definition>
+        <skos:editorialNote xml:lang="en">2022-05-08 Added to ttl file with annotations in English, Spanish and Italian, except notes that are in other languages too.</skos:editorialNote>
+        <skos:scopeNote xml:lang="es">Algunos escenarios comunes para series de conjuntos de datos son: series temporales compuestas de subconjuntos de datos publicados periódicamente; series de mapas compuestos de elementos del mismo tipo o tema pero con distintas huellas espaciales.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Common scenarios for dataset series include: time series composed of periodically released subsets; map-series composed of items of the same type or theme but with differing spatial footprints.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Dataset series can be also soft-typed via property dcterms:type as in the approach used in [GeoDCAT-AP], and adopted in [DCAT-AP-IT] and [GeoDCAT-AP-IT]).</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Le serie di dati possono anche essere denotate come tali usando la proprietà dcterms:type, secondo l&apos;approccio usato in [GeoDCAT-AP], e adottato in [DCAT-AP-IT] e [GeoDCAT-AP-IT]).</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Scenari tipici per l&apos;uso di serie di dataset: serie temporali costituite di dataset pubblicati regolarmente; serie di mappe costituite da elementi dello stesso tipo o tematica ma relative a differenti aree geografiche.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">También puede asignarse un tipo a las series de datos usando la propiedad dcterms:type como se hace en [GeoDCAT-AP], y adoptado en [DCAT-AP-IT] y [GeoDCAT-AP-IT]).</skos:scopeNote>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#Distribution -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/dcat#Distribution">
+        <rdfs:comment xml:lang="en">A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above).</rdfs:comment>
+        <rdfs:comment xml:lang="da">En specifik repræsentation af et datasæt. Et datasæt kan være tilgængelig i mange serialiseringer der kan variere på forskellige vis, herunder sprog, medietype eller format, systemorganisering, tidslig- og geografisk opløsning, detaljeringsniveau eller profiler (der kan specificere en eller flere af ovenstående).</rdfs:comment>
+        <rdfs:comment xml:lang="cs">Konkrétní reprezentace datové sady. Datová sada může být dostupná v různých serializacích, které se mohou navzájem lišit různými způsoby, mimo jiné přirozeným jazykem, media-typem či formátem, schematickou organizací, časovým a prostorovým rozlišením, úrovní detailu či profily (které mohou specifikovat některé či všechny tyto rozdíly).</rdfs:comment>
+        <rdfs:comment xml:lang="it">Rappresenta una forma disponibile e specifica del dataset. Ciascun dataset può essere disponibile in forme differenti, che possono rappresentare formati diversi o diversi punti di accesso per un dataset. Esempi di distribuzioni sono un file CSV scaricabile, una API o un RSS feed.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Représente une forme spécifique d&apos;un jeu de données. Caque jeu de données peut être disponible sous différentes formes, celles-ci pouvant représenter différents formats du jeu de données ou différents endpoint. Des exemples de distribution sont des fichirs CSV, des API ou des flux RSS.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Una representación específica de los datos. Cada conjunto de datos puede estar disponible en formas diferentes, las cuáles pueden variar en distintas formas, incluyendo el idioma, &apos;media-type&apos; o formato, organización esquemática, resolución temporal y espacial, nivel de detalle o perfiles (que pueden especificar cualquiera o todas las diferencias anteriores).</rdfs:comment>
+        <rdfs:comment xml:lang="el">Αναπαριστά μία συγκεκριμένη διαθέσιμη μορφή ενός συνόλου δεδομένων. Κάθε σύνολο δεδομενων μπορεί να είναι διαθέσιμο σε διαφορετικές μορφές, οι μορφές αυτές μπορεί να αναπαριστούν διαφορετικές μορφές αρχείων ή διαφορετικά σημεία διάθεσης. Παραδείγματα διανομών συμπεριλαμβάνουν ένα μεταφορτώσιμο αρχείο μορφής CSV, ένα API ή ένα RSS feed.</rdfs:comment>
+        <rdfs:comment xml:lang="ar">شكل محدد لقائمة البيانات يمكن الوصول إليه. قائمة بيانات ما يمكن أن تكون متاحه باشكال و أنواع متعددة.  ملف يمكن تحميله أو واجهة برمجية يمكن من خلالها الوصول إلى البيانات هي أمثلة على ذلك.</rdfs:comment>
+        <rdfs:comment xml:lang="ja">データセットの特定の利用可能な形式を表わします。各データセットは、異なる形式で利用できることがあり、これらの形式は、データセットの異なる形式や、異なるエンドポイントを表わす可能性があります。配信の例には、ダウンロード可能なCSVファイル、API、RSSフィードが含まれます。</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/TR/vocab-dcat/"/>
+        <rdfs:label xml:lang="cs">Distribuce</rdfs:label>
+        <rdfs:label xml:lang="es">Distribución</rdfs:label>
+        <rdfs:label xml:lang="da">Distribution</rdfs:label>
+        <rdfs:label xml:lang="en">Distribution</rdfs:label>
+        <rdfs:label xml:lang="fr">Distribution</rdfs:label>
+        <rdfs:label xml:lang="it">Distribuzione</rdfs:label>
+        <rdfs:label xml:lang="el">Διανομή</rdfs:label>
+        <rdfs:label xml:lang="ar">التوزيع</rdfs:label>
+        <rdfs:label xml:lang="ja">配信</rdfs:label>
+        <skos:altLabel xml:lang="da">Datadistribution</skos:altLabel>
+        <skos:altLabel xml:lang="da">Datamanifestation</skos:altLabel>
+        <skos:altLabel xml:lang="da">Datarepræsentation</skos:altLabel>
+        <skos:altLabel xml:lang="da">Dataudstilling</skos:altLabel>
+        <skos:definition xml:lang="en">A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above).</skos:definition>
+        <skos:definition xml:lang="da">En specifik repræsentation af et datasæt. Et datasæt kan være tilgængelig i mange serialiseringer der kan variere på forskellige vis, herunder sprog, medietype eller format, systemorganisering, tidslig- og geografisk opløsning, detaljeringsniveau eller profiler (der kan specificere en eller flere af ovenstående).</skos:definition>
+        <skos:definition xml:lang="cs">Konkrétní reprezentace datové sady. Datová sada může být dostupná v různých serializacích, které se mohou navzájem lišit různými způsoby, mimo jiné přirozeným jazykem, media-typem či formátem, schematickou organizací, časovým a prostorovým rozlišením, úrovní detailu či profily (které mohou specifikovat některé či všechny tyto rozdíly).</skos:definition>
+        <skos:definition xml:lang="it">Rappresenta una forma disponibile e specifica del dataset. Ciascun dataset può essere disponibile in forme differenti, che possono rappresentare formati diversi o diversi punti di accesso per un dataset. Esempi di distribuzioni sono un file CSV scaricabile, una API o un RSS feed.</skos:definition>
+        <skos:definition xml:lang="fr">Représente une forme spécifique d&apos;un jeu de données. Caque jeu de données peut être disponible sous différentes formes, celles-ci pouvant représenter différents formats du jeu de données ou différents endpoint. Des exemples de distribution sont des fichirs CSV, des API ou des flux RSS.</skos:definition>
+        <skos:definition xml:lang="es">Una representación específica de los datos. Cada conjunto de datos puede estar disponible en formas diferentes, las cuáles pueden variar en distintas formas, incluyendo el idioma, &apos;media-type&apos; o formato, organización esquemática, resolución temporal y espacial, nivel de detalle o perfiles (que pueden especificar cualquiera o todas las diferencias anteriores).</skos:definition>
+        <skos:definition xml:lang="el">Αναπαριστά μία συγκεκριμένη διαθέσιμη μορφή ενός συνόλου δεδομένων. Κάθε σύνολο δεδομενων μπορεί να είναι διαθέσιμο σε διαφορετικές μορφές, οι μορφές αυτές μπορεί να αναπαριστούν διαφορετικές μορφές αρχείων ή διαφορετικά σημεία διάθεσης. Παραδείγματα διανομών συμπεριλαμβάνουν ένα μεταφορτώσιμο αρχείο μορφής CSV, ένα API ή ένα RSS feed.</skos:definition>
+        <skos:definition xml:lang="ar">شكل محدد لقائمة البيانات يمكن الوصول إليه. قائمة بيانات ما يمكن أن تكون متاحه باشكال و أنواع متعددة.  ملف يمكن تحميله أو واجهة برمجية يمكن من خلالها الوصول إلى البيانات هي أمثلة على ذلك.</skos:definition>
+        <skos:definition xml:lang="ja">データセットの特定の利用可能な形式を表わします。各データセットは、異なる形式で利用できることがあり、これらの形式は、データセットの異なる形式や、異なるエンドポイントを表わす可能性があります。配信の例には、ダウンロード可能なCSVファイル、API、RSSフィードが含まれます。</skos:definition>
+        <skos:scopeNote xml:lang="fr">Ceci représente une disponibilité générale du jeu de données, et implique qu&apos;il n&apos;existe pas d&apos;information sur la méthode d&apos;accès réelle des données, par exple, si c&apos;est un lien de téléchargement direct ou à travers une page Web.</skos:scopeNote>
+        <skos:scopeNote xml:lang="da">Denne klasse repræsenterer datasættets overordnede tilgængelighed og giver ikke oplysninger om hvilken metode der kan anvendes til at få adgang til data, dvs. om adgang til datasættet realiseres ved direkte download, API eller via et websted. Anvendelsen af egenskaben dcat:downloadURL indikerer at distributionen kan downloades direkte.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">Esta clase representa una disponibilidad general de un conjunto de datos, e implica que no existe información acerca del método de acceso real a los datos, i.e., si es un enlace de descarga directa o a través de una página Web.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">Questa classe rappresenta una disponibilità generale di un dataset e non implica alcuna informazione sul metodo di accesso effettivo ai dati, ad esempio se si tratta di un accesso a download diretto, API, o attraverso una pagina Web. L&apos;utilizzo della proprietà dcat:downloadURL indica distribuzioni direttamente scaricabili.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">This represents a general availability of a dataset it implies no information about the actual access method of the data, i.e. whether by direct download, API, or through a Web page. The use of dcat:downloadURL property indicates directly downloadable distributions.</skos:scopeNote>
+        <skos:scopeNote xml:lang="cs">Toto popisuje obecnou dostupnost datové sady. Neimplikuje žádnou informaci o skutečné metodě přístupu k datům, tj. zda jsou přímo ke stažení, skrze API či přes webovou stránku. Použití vlastnosti dcat:downloadURL indikuje přímo stažitelné distribuce.</skos:scopeNote>
+        <skos:scopeNote xml:lang="el">Αυτό αναπαριστά μία γενική διαθεσιμότητα ενός συνόλου δεδομένων και δεν υπονοεί τίποτα περί του πραγματικού τρόπου πρόσβασης στα δεδομένα, αν είναι άμεσα μεταφορτώσιμα, μέσω API ή μέσω μίας ιστοσελίδας. Η χρήση της ιδιότητας dcat:downloadURL δείχνει μόνο άμεσα μεταφορτώσιμες διανομές.</skos:scopeNote>
+        <skos:scopeNote xml:lang="ja">これは、データセットの一般的な利用可能性を表わし、データの実際のアクセス方式に関する情報（つまり、直接ダウンロードなのか、APIなのか、ウェブページを介したものなのか）を意味しません。dcat:downloadURLプロパティーの使用は、直接ダウンロード可能な配信を意味します。</skos:scopeNote>
+    </owl:Class>
+    
+
+
     <!-- http://www.w3.org/ns/dcat#Resource -->
 
     <owl:Class rdf:about="http://www.w3.org/ns/dcat#Resource">
@@ -5050,26 +5558,28 @@ Previous. An information content entity is a non-realizable information entity t
         <rdfs:comment xml:lang="da">Ressource udgivet eller udvalgt og arrangeret af en enkelt aktør.</rdfs:comment>
         <rdfs:comment xml:lang="it">Risorsa pubblicata o curata da un singolo agente.</rdfs:comment>
         <rdfs:comment xml:lang="cs">Zdroj publikovaný či řízený jediným činitelem.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="en">Catalogued resource</rdfs:label>
         <rdfs:label xml:lang="da">Katalogiseret ressource</rdfs:label>
         <rdfs:label xml:lang="cs">Katalogizovaný zdroj</rdfs:label>
         <rdfs:label xml:lang="es">Recurso catalogado</rdfs:label>
         <rdfs:label xml:lang="it">Risorsa catalogata</rdfs:label>
-        <skos:changeNote xml:lang="en">New class added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová třída přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva clase agregada en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova classe aggiunta in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="da">Ny klasse i DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New class added in DCAT 2</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová třída přidaná ve verzi DCAT 2</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva clase agregada en DCAT 2</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova classe aggiunta in DCAT 2</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny klasse i DCAT 2</skos:changeNote>
         <skos:definition xml:lang="es">Recurso publicado o curado por un agente único.</skos:definition>
         <skos:definition xml:lang="en">Resource published or curated by a single agent.</skos:definition>
         <skos:definition xml:lang="da">Ressource udgivet eller udvalgt og arrangeret af en enkelt aktør.</skos:definition>
         <skos:definition xml:lang="it">Risorsa pubblicata o curata da un singolo agente.</skos:definition>
         <skos:definition xml:lang="cs">Zdroj publikovaný či řízený jediným činitelem.</skos:definition>
-        <skos:scopeNote xml:lang="da">Klassen for alle katalogiserede ressourcer, den overordnede klasse for dcat:Dataset, dcat:DataService, dcat:Catalog og enhvert medlem af et dcat:Catalog. Denne klasse bærer egenskaber der gælder alle katalogiserede ressourcer, herunder dataset og datatjenester. Det anbefales kraftigt at mere specifikke subklasser oprettes. Når der beskrives ressourcer der ikke er dcat:Dataset eller dcat:DataService, anbefales det at oprette passende subklasser af dcat:Resource eller at dcat:Resource anvendes sammen med egenskaben dct:type til opmærkning med en specifik typeangivelse.</skos:scopeNote>
-        <skos:scopeNote xml:lang="es">La clase de todos los recursos catalogados, la superclase de dcat:Dataset, dcat:DataService, dcat:Catalog y cualquier otro miembro de un dcat:Catalog. Esta clase tiene propiedades comunes a todos los recursos catalogados, incluyendo conjuntos de datos y servicios de datos. Se recomienda fuertemente que se use una clase más específica. Cuando se describe un recurso que no es un dcat:Dataset o dcat:DataService, se recomienda crear una sub-clase apropiada de dcat:Resource, o usar dcat:Resource con la propiedad dct:type to indicar el tipo específico.</skos:scopeNote>
-        <skos:scopeNote xml:lang="it">La classe di tutte le risorse catalogate, la Superclasse di dcat:Dataset, dcat:DataService, dcat:Catalog e qualsiasi altro membro di dcat:Catalog. Questa classe porta proprietà comuni a tutte le risorse catalogate, inclusi set di dati e servizi dati. Si raccomanda vivamente di utilizzare una sottoclasse più specifica. Quando si descrive una risorsa che non è un dcat:Dataset o dcat:DataService, si raccomanda di creare una sottoclasse di dcat:Resource appropriata, o utilizzare dcat:Resource con la proprietà dct:type per indicare il tipo specifico.</skos:scopeNote>
-        <skos:scopeNote xml:lang="en">The class of all catalogued resources, the Superclass of dcat:Dataset, dcat:DataService, dcat:Catalog and any other member of a dcat:Catalog. This class carries properties common to all catalogued resources, including datasets and data services. It is strongly recommended to use a more specific sub-class. When describing a resource which is not a dcat:Dataset or dcat:DataService, it is recommended to create a suitable sub-class of dcat:Resource, or use dcat:Resource with the dct:type property to indicate the specific type.</skos:scopeNote>
-        <skos:scopeNote xml:lang="cs">Třída všech katalogizovaných zdrojů, nadtřída dcat:Dataset, dcat:DataService, dcat:Catalog a všech ostatních členů dcat:Catalog. Tato třída nese vlastnosti společné všem katalogizovaným zdrojům včetně datových sad a datových služeb. Je silně doporučeno používat specifičtější podtřídy, pokud je to možné. Při popisu zdroje, který není ani dcat:Dataset, ani dcat:DataService se doporučuje vytvořit odpovídající podtřídu dcat:Resrouce a nebo použít dcat:Resource s vlastností dct:type pro určení konkrétního typu.</skos:scopeNote>
+        <skos:editorialNote xml:lang="en">2020-08-23 Scopenote updated  and needs to be translated</skos:editorialNote>
+        <skos:scopeNote xml:lang="da">Klassen for alle katalogiserede ressourcer, den overordnede klasse for dcat:Dataset, dcat:DataService, dcat:Catalog og enhvert medlem af et dcat:Catalog. Denne klasse bærer egenskaber der gælder alle katalogiserede ressourcer, herunder dataset og datatjenester. Det anbefales kraftigt at mere specifikke subklasser oprettes. Når der beskrives ressourcer der ikke er dcat:Dataset eller dcat:DataService, anbefales det at oprette passende subklasser af dcat:Resource eller at dcat:Resource anvendes sammen med egenskaben dcterms:type til opmærkning med en specifik typeangivelse.</skos:scopeNote>
+        <skos:scopeNote xml:lang="es">La clase de todos los recursos catalogados, la superclase de dcat:Dataset, dcat:DataService, dcat:Catalog y cualquier otro miembro de un dcat:Catalog. Esta clase tiene propiedades comunes a todos los recursos catalogados, incluyendo conjuntos de datos y servicios de datos. Se recomienda fuertemente que se use una clase más específica. Cuando se describe un recurso que no es un dcat:Dataset o dcat:DataService, se recomienda crear una sub-clase apropiada de dcat:Resource, o usar dcat:Resource con la propiedad dcterms:type to indicar el tipo específico.</skos:scopeNote>
+        <skos:scopeNote xml:lang="it">La classe di tutte le risorse catalogate, la Superclasse di dcat:Dataset, dcat:DataService, dcat:Catalog e qualsiasi altro membro di dcat:Catalog. Questa classe porta proprietà comuni a tutte le risorse catalogate, inclusi set di dati e servizi dati. Si raccomanda vivamente di utilizzare una sottoclasse più specifica. Quando si descrive una risorsa che non è un dcat:Dataset o dcat:DataService, si raccomanda di creare una sottoclasse di dcat:Resource appropriata, o utilizzare dcat:Resource con la proprietà dcterms:type per indicare il tipo specifico.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">The class of all catalogued resources, the Superclass of dcat:Dataset, dcat:DataService, dcat:Catalog and any other member of a dcat:Catalog. This class carries properties common to all catalogued resources, including datasets and data services. The instances of this class SHOULD be included in a catalog. The instances of this class SHOULD be included in a catalog. It is strongly recommended to use a more specific sub-class. When describing a resource which is not a dcat:Dataset or dcat:DataService, it is recommended to create a suitable sub-class of dcat:Resource, or use dcat:Resource with the dcterms:type property to indicate the specific type.</skos:scopeNote>
+        <skos:scopeNote xml:lang="cs">Třída všech katalogizovaných zdrojů, nadtřída dcat:Dataset, dcat:DataService, dcat:Catalog a všech ostatních členů dcat:Catalog. Tato třída nese vlastnosti společné všem katalogizovaným zdrojům včetně datových sad a datových služeb. Je silně doporučeno používat specifičtější podtřídy, pokud je to možné. Při popisu zdroje, který není ani dcat:Dataset, ani dcat:DataService se doporučuje vytvořit odpovídající podtřídu dcat:Resrouce a nebo použít dcat:Resource s vlastností dcterms:type pro určení konkrétního typu.</skos:scopeNote>
         <skos:scopeNote xml:lang="da">dcat:Resource er et udvidelsespunkt der tillader oprettelsen af enhver type af kataloger. Yderligere subklasser kan defineres i en DCAT-profil eller i en applikation til kataloger med andre typer af ressourcer.</skos:scopeNote>
         <skos:scopeNote xml:lang="es">dcat:Resource es un punto de extensión que permite la definición de cualquier tipo de catálogo. Se pueden definir subclases adicionales en perfil de DCAT o una aplicación para catálogos de otro tipo de recursos.</skos:scopeNote>
         <skos:scopeNote xml:lang="en">dcat:Resource is an extension point that enables the definition of any kind of catalog. Additional subclasses may be defined in a DCAT profile or application for catalogs of other kinds of resources.</skos:scopeNote>
@@ -5088,17 +5598,18 @@ Previous. An information content entity is a non-realizable information entity t
         <rdfs:comment xml:lang="cs">Role je funkce zdroje či agenta ve vztahu k jinému zdroji, v kontextu přiřazení zdrojů či vztahů mezi zdroji.</rdfs:comment>
         <rdfs:comment xml:lang="es">Un rol es la función de un recurso o agente con respecto a otro recuros, en el contexto de atribución del recurso o de las relaciones entre recursos.</rdfs:comment>
         <rdfs:comment xml:lang="it">Un ruolo è la funzione di una risorsa o di un agente rispetto ad un&apos;altra risorsa, nel contesto dell&apos;attribuzione delle risorse o delle relazioni tra risorse.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/vocab-dcat-2/"/>
         <rdfs:label xml:lang="es">Rol</rdfs:label>
         <rdfs:label xml:lang="cs">Role</rdfs:label>
         <rdfs:label xml:lang="en">Role</rdfs:label>
         <rdfs:label xml:lang="da">Rolle</rdfs:label>
         <rdfs:label xml:lang="it">Ruolo</rdfs:label>
         <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/dcat#hadRole"/>
-        <skos:changeNote xml:lang="en">New class added in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="cs">Nová třída přidaná ve verzi DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="es">Nueva clase agregada en DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="it">Nuova classe aggiunta in DCAT 2.0.</skos:changeNote>
-        <skos:changeNote xml:lang="en">Ny klasse tilføjet i DCAT 2.0.</skos:changeNote>
+        <skos:changeNote xml:lang="en">New class added in DCAT 2</skos:changeNote>
+        <skos:changeNote xml:lang="cs">Nová třída přidaná ve verzi DCAT 2</skos:changeNote>
+        <skos:changeNote xml:lang="es">Nueva clase agregada en DCAT 2</skos:changeNote>
+        <skos:changeNote xml:lang="it">Nuova classe aggiunta in DCAT 2</skos:changeNote>
+        <skos:changeNote xml:lang="da">Ny klasse tilføjet i DCAT 2</skos:changeNote>
         <skos:definition xml:lang="en">A role is the function of a resource or agent with respect to another resource, in the context of resource attribution or resource relationships.</skos:definition>
         <skos:definition xml:lang="da">En rolle er den funktion en ressource eller aktør har i forhold til en anden ressource, i forbindelse med ressourcekreditering eller ressourcerelationer.</skos:definition>
         <skos:definition xml:lang="cs">Role je funkce zdroje či agenta ve vztahu k jinému zdroji, v kontextu přiřazení zdrojů či vztahů mezi zdroji.</skos:definition>
@@ -5604,10 +6115,21 @@ A primary source relation is a particular case of derivation of secondary materi
     
 
 
+    <!-- https://w3id.org/dpv/pd#Health -->
+
+    <owl:Class rdf:about="https://w3id.org/dpv/pd#Health">
+        <rdfs:comment>Information about health. Defined by the personal-data extension of the Data Privacy Vocabulary (DPV).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/dpv/pd#"/>
+        <rdfs:label>Health</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/ejp-rd/vocabulary#Biobank -->
 
     <owl:Class rdf:about="https://w3id.org/ejp-rd/vocabulary#Biobank">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#Resource"/>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <rdfs:comment>A biobank, described as a Dataset. Biobank records extend the ERDERA Dataset schema and must carry a health category, the health theme rare disease, spatial coverage including the EU, and personal data pd:Health.</rdfs:comment>
         <rdfs:label>Biobank</rdfs:label>
     </owl:Class>
     
@@ -5617,6 +6139,7 @@ A primary source relation is a particular case of derivation of secondary materi
 
     <owl:Class rdf:about="https://w3id.org/ejp-rd/vocabulary#Guideline">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#Resource"/>
+        <rdfs:comment>A guideline published as an ERDERA resource. A Guideline is a dcat:Resource but not a Dataset; a Catalog links it with dct:hasPart.</rdfs:comment>
         <rdfs:label>Guideline</rdfs:label>
     </owl:Class>
     
@@ -5625,7 +6148,8 @@ A primary source relation is a particular case of derivation of secondary materi
     <!-- https://w3id.org/ejp-rd/vocabulary#PatientRegistry -->
 
     <owl:Class rdf:about="https://w3id.org/ejp-rd/vocabulary#PatientRegistry">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#Resource"/>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+        <rdfs:comment>A patient registry, described as a Dataset. Patient Registry records extend the ERDERA Dataset schema and must carry a health category, the health theme rare disease, spatial coverage including the EU, and personal data pd:Health.</rdfs:comment>
         <rdfs:label>Patient registry</rdfs:label>
     </owl:Class>
     
@@ -5714,9 +6238,8 @@ A primary source relation is a particular case of derivation of secondary materi
 
     <owl:Class rdf:about="https://w3id.org/ejp-rd/vocabulary#VPDiscoverable">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
-        <rdfs:comment>This property has now been deprecated, but it will contunue to resolve until all VP resources have updated</rdfs:comment>
+        <rdfs:comment>The resource wishes to be discoverable on the ERDERA Virtual Platform. Used as the value of vpConnection; the VP lists only resources that have it.</rdfs:comment>
         <rdfs:label>VPDiscoverable</rdfs:label>
-        <owl:deprecated>true</owl:deprecated>
     </owl:Class>
     
 
@@ -5725,7 +6248,7 @@ A primary source relation is a particular case of derivation of secondary materi
 
     <owl:Class rdf:about="https://w3id.org/ejp-rd/vocabulary#VPInvisible">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
-        <rdfs:comment>A resources registered in the FDP Index wishes to not appear in the VP Portal</rdfs:comment>
+        <rdfs:comment>The resource wishes not to appear on the ERDERA Virtual Platform, even if it is registered in an index that the VP reads. Used as the value of vpConnection.</rdfs:comment>
         <rdfs:label>VPInvisible</rdfs:label>
     </owl:Class>
     
@@ -5757,8 +6280,11 @@ A primary source relation is a particular case of derivation of secondary materi
     <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/IAO_0000103">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/IAO_0000225"/>
         <obo:IAO_0000111 xml:lang="en">failed exploratory term</obo:IAO_0000111>
-        <obo:IAO_0000115 xml:lang="en">The term was used in an attempt to structure part of the ontology but in retrospect failed to do a good job</obo:IAO_0000115>
+        <obo:IAO_0000115 xml:lang="en">The term was initially used in an attempt to structure part of the ontology, but in retrospect failed to do a good job.</obo:IAO_0000115>
+        <obo:IAO_0000116 xml:lang="en">Terms created as placeholders with the expectation of being permanent should instead be deprecated using the &quot;placeholder removed&quot; (obo:IAO_0000226) justification.</obo:IAO_0000116>
         <obo:IAO_0000117 xml:lang="en">Person:Alan Ruttenberg</obo:IAO_0000117>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0001-6875-5360"/>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0002-7356-1779"/>
         <rdfs:label xml:lang="en">failed exploratory term</rdfs:label>
     </owl:NamedIndividual>
     
@@ -5780,7 +6306,7 @@ A primary source relation is a particular case of derivation of secondary materi
     <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/IAO_0000121">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/IAO_0000078"/>
         <obo:IAO_0000111 xml:lang="en">organizational term</obo:IAO_0000111>
-        <obo:IAO_0000115 xml:lang="en">Term created to ease viewing/sort terms for development purpose, and will not be included in a release</obo:IAO_0000115>
+        <obo:IAO_0000115 xml:lang="en">The term was created to ease viewing/sorting terms for development purposes, but will not be included in a release.</obo:IAO_0000115>
         <rdfs:label xml:lang="en">organizational term</rdfs:label>
     </owl:NamedIndividual>
     
@@ -5835,6 +6361,10 @@ A primary source relation is a particular case of derivation of secondary materi
     <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/IAO_0000226">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/IAO_0000225"/>
         <obo:IAO_0000111 xml:lang="en">placeholder removed</obo:IAO_0000111>
+        <obo:IAO_0000115 xml:lang="en">The term was created to temporarily stand in for a semantic purpose, but is no longer needed, typically due to another permanent term being defined.</obo:IAO_0000115>
+        <obo:IAO_0000116 xml:lang="en">This reason is appropriate for a temporary term even if no permanent term is defined; for example if the need for the term no longer exists. If a permanent (replacement) term is defined, the deprecated term should reference the replacement with IAO:0100001. If no replacement is defined, it may be appropriate to reference alternative terms with oboInOwl:consider.</obo:IAO_0000116>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0001-6875-5360"/>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0002-7356-1779"/>
         <rdfs:label xml:lang="en">placeholder removed</rdfs:label>
     </owl:NamedIndividual>
     
@@ -5845,7 +6375,10 @@ A primary source relation is a particular case of derivation of secondary materi
     <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/IAO_0000227">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/IAO_0000225"/>
         <obo:IAO_0000111 xml:lang="en">terms merged</obo:IAO_0000111>
-        <obo:IAO_0000116 xml:lang="en">An editor note should explain what were the merged terms and the reason for the merge.</obo:IAO_0000116>
+        <obo:IAO_0000115 xml:lang="en">The term has been combined with one or more other terms to create a more encompassing (merged) term.</obo:IAO_0000115>
+        <obo:IAO_0000116 xml:lang="en">The deprecated term should reference the merged term with obo:IAO_0100001. The replacement term should reference the original terms as sources using obo:RO_0001000 (derives_from). An editor note should explain what were the merged terms and the reason for the merge.</obo:IAO_0000116>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0001-6875-5360"/>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0002-7356-1779"/>
         <rdfs:label xml:lang="en">terms merged</rdfs:label>
     </owl:NamedIndividual>
     
@@ -5856,7 +6389,10 @@ A primary source relation is a particular case of derivation of secondary materi
     <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/IAO_0000228">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/IAO_0000225"/>
         <obo:IAO_0000111 xml:lang="en">term imported</obo:IAO_0000111>
-        <obo:IAO_0000116 xml:lang="en">This is to be used when the original term has been replaced by a term imported from an other ontology. An editor note should indicate what is the URI of the new term to use.</obo:IAO_0000116>
+        <obo:IAO_0000115 xml:lang="en">The term has been replaced by a term imported from another ontology.</obo:IAO_0000115>
+        <obo:IAO_0000116 xml:lang="en">This is to be used when the original term has been replaced by a term imported from an other ontology. The deprecated term should reference the imported term with obo:IAO_0100001.</obo:IAO_0000116>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0001-6875-5360"/>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0002-7356-1779"/>
         <rdfs:label xml:lang="en">term imported</rdfs:label>
     </owl:NamedIndividual>
     
@@ -5867,7 +6403,10 @@ A primary source relation is a particular case of derivation of secondary materi
     <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/IAO_0000229">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/IAO_0000225"/>
         <obo:IAO_0000111 xml:lang="en">term split</obo:IAO_0000111>
-        <obo:IAO_0000116 xml:lang="en">This is to be used when a term has been split in two or more new terms. An editor note should indicate the reason for the split and indicate the URIs of the new terms created.</obo:IAO_0000116>
+        <obo:IAO_0000115 xml:lang="en">The term has been split into two or more new terms.</obo:IAO_0000115>
+        <obo:IAO_0000116 xml:lang="en">This is to be used when a term has been split in two or more new terms. An editor note should indicate the reason for the split. The deprecated term should reference the replacement terms with obo:IAO_0100001.</obo:IAO_0000116>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0001-6875-5360"/>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0002-7356-1779"/>
         <rdfs:label xml:lang="en">term split</rdfs:label>
     </owl:NamedIndividual>
     
@@ -5943,18 +6482,34 @@ A primary source relation is a particular case of derivation of secondary materi
     <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/OMO_0001000">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/IAO_0000225"/>
         <obo:IAO_0000115 xml:lang="en">The term was added to the ontology on the assumption it was in scope, but it turned out later that it was not.</obo:IAO_0000115>
-        <obo:IAO_0000116 xml:lang="en">This obsolesence reason should be used conservatively. Typical valid examples are: un-necessary grouping classes in disease ontologies, a phenotype term added on the assumption it was a disease.</obo:IAO_0000116>
+        <obo:IAO_0000116 xml:lang="en">This obsolesence reason should be used conservatively. Typical valid examples in disease ontologies are: unnecessary class grouping; mistaked creation of a disease associated to a phenotype.</obo:IAO_0000116>
         <obo:IAO_0000117 rdf:resource="http://orcid.org/0000-0001-5208-3432"/>
         <obo:IAO_0000233>https://github.com/information-artifact-ontology/ontology-metadata/issues/77</obo:IAO_0000233>
         <obo:IAO_0000234>https://orcid.org/0000-0001-5208-3432</obo:IAO_0000234>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0001-6875-5360"/>
+        <dc:contributor rdf:resource="https://orcid.org/0000-0002-7356-1779"/>
         <rdfs:label>out of scope</rdfs:label>
     </owl:NamedIndividual>
     
 
 
-    <!-- http://purl.org/dc/terms/Location -->
+    <!-- http://purl.obolibrary.org/obo/OMO_0001002 -->
 
-    <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/Location"/>
+    <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/OMO_0001002">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/IAO_0000225"/>
+        <obo:IAO_0000115 xml:lang="en">The term was added to the ontology on the assumption it was a valid domain entity, but it turns out the entity does not exist in reality.</obo:IAO_0000115>
+        <obo:IAO_0000116 xml:lang="en">This obsolesence reason should be used conservatively. For example: Obsoleting class that describes a breed of cow based on a record in an existing database, that was later retracted as faulty (breed does not exist). Do not use this term to obsolete a historic concept (that was once valid, but not anymore). </obo:IAO_0000116>
+        <obo:IAO_0000117 rdf:resource="http://orcid.org/0000-0002-4142-7153"/>
+        <obo:IAO_0000233>https://github.com/information-artifact-ontology/ontology-metadata/issues/136</obo:IAO_0000233>
+        <obo:IAO_0000234>https://orcid.org/0000-0002-4142-7153</obo:IAO_0000234>
+        <rdfs:label>domain entity does not exist</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://purl.org/dc/terms/accessRights -->
+
+    <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/accessRights"/>
     
 
 
@@ -5970,9 +6525,15 @@ A primary source relation is a particular case of derivation of secondary materi
     
 
 
-    <!-- http://purl.org/dc/terms/hasVersion -->
+    <!-- http://purl.org/dc/terms/format -->
 
-    <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/hasVersion"/>
+    <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/format"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/hasPart -->
+
+    <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/hasPart"/>
     
 
 
@@ -5982,15 +6543,15 @@ A primary source relation is a particular case of derivation of secondary materi
     
 
 
-    <!-- http://purl.org/dc/terms/isPartOf -->
-
-    <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/isPartOf"/>
-    
-
-
     <!-- http://purl.org/dc/terms/issued -->
 
     <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/issued"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/language -->
+
+    <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/language"/>
     
 
 
@@ -6012,6 +6573,12 @@ A primary source relation is a particular case of derivation of secondary materi
     
 
 
+    <!-- http://purl.org/dc/terms/rights -->
+
+    <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/rights"/>
+    
+
+
     <!-- http://purl.org/dc/terms/spatial -->
 
     <owl:NamedIndividual rdf:about="http://purl.org/dc/terms/spatial"/>
@@ -6030,15 +6597,18 @@ A primary source relation is a particular case of derivation of secondary materi
     
 
 
-    <!-- http://www.w3.org/2006/vcard/ns#hasEmail -->
+    <!-- http://www.w3.org/ns/dcat -->
 
-    <owl:NamedIndividual rdf:about="http://www.w3.org/2006/vcard/ns#hasEmail"/>
+    <owl:NamedIndividual rdf:about="http://www.w3.org/ns/dcat">
+        <dcat:previousVersion rdf:resource="http://www.w3.org/ns/dcat2"/>
+        <dcat:version>3</dcat:version>
+    </owl:NamedIndividual>
     
 
 
-    <!-- http://www.w3.org/2006/vcard/ns#hasTelephone -->
+    <!-- http://www.w3.org/ns/dcat2 -->
 
-    <owl:NamedIndividual rdf:about="http://www.w3.org/2006/vcard/ns#hasTelephone"/>
+    <owl:NamedIndividual rdf:about="http://www.w3.org/ns/dcat2"/>
     
 
 
@@ -6051,6 +6621,12 @@ A primary source relation is a particular case of derivation of secondary materi
     <!-- http://www.w3.org/ns/prov-o-20130312 -->
 
     <owl:NamedIndividual rdf:about="http://www.w3.org/ns/prov-o-20130312"/>
+    
+
+
+    <!-- http://www.w3.org/ns/odrl/2/hasPolicy -->
+
+    <owl:NamedIndividual rdf:about="http://www.w3.org/ns/odrl/2/hasPolicy"/>
     
 
 
@@ -6069,12 +6645,6 @@ A primary source relation is a particular case of derivation of secondary materi
     
 
 
-    <!-- https://w3id.org/ejp-rd/vocabulary#populationCoverage -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/ejp-rd/vocabulary#populationCoverage"/>
-    
-
-
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
@@ -6083,11 +6653,13 @@ A primary source relation is a particular case of derivation of secondary materi
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
-    <rdf:Description rdf:about="http://purl.org/dc/terms/Location">
-        <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-01-14</terms:issued>
-        <rdfs:comment xml:lang="en">A spatial region or named place.</rdfs:comment>
+    <rdf:Description rdf:about="http://purl.org/dc/terms/accessRights">
+        <dcam:rangeIncludes rdf:resource="http://purl.org/dc/terms/RightsStatement"/>
+        <terms:description xml:lang="en">Access Rights may include information regarding access or restrictions based on privacy, security, or other policies.</terms:description>
+        <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2003-02-15</terms:issued>
+        <rdfs:comment xml:lang="en">Information about who access the resource or an indication of its security status.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
-        <rdfs:label xml:lang="en">Location</rdfs:label>
+        <rdfs:label xml:lang="en">Access Rights</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://purl.org/dc/terms/conformsTo">
         <dcam:rangeIncludes rdf:resource="http://purl.org/dc/terms/Standard"/>
@@ -6103,12 +6675,21 @@ A primary source relation is a particular case of derivation of secondary materi
         <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
         <rdfs:label xml:lang="en">Description</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:about="http://purl.org/dc/terms/hasVersion">
-        <terms:description xml:lang="en">Changes in version imply substantive changes in content rather than differences in format. This property is intended to be used with non-literal values. This property is an inverse property of Is Version Of.</terms:description>
-        <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2000-07-11</terms:issued>
-        <rdfs:comment xml:lang="en">A related resource that is a version, edition, or adaptation of the described resource.</rdfs:comment>
+    <rdf:Description rdf:about="http://purl.org/dc/terms/format">
+        <dcam:rangeIncludes rdf:resource="http://purl.org/dc/terms/Extent"/>
+        <dcam:rangeIncludes rdf:resource="http://purl.org/dc/terms/MediaType"/>
+        <terms:description xml:lang="en">Recommended practice is to use a controlled vocabulary where available. For example, for file formats one could use the list of Internet Media Types [[MIME](https://www.iana.org/assignments/media-types/media-types.xhtml)].  Examples of dimensions include size and duration.</terms:description>
+        <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-01-14</terms:issued>
+        <rdfs:comment xml:lang="en">The file format, physical medium, or dimensions of the resource.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
-        <rdfs:label xml:lang="en">Has Version</rdfs:label>
+        <rdfs:label xml:lang="en">Format</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://purl.org/dc/terms/hasPart">
+        <terms:description xml:lang="en">This property is intended to be used with non-literal values. This property is an inverse property of Is Part Of.</terms:description>
+        <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2000-07-11</terms:issued>
+        <rdfs:comment xml:lang="en">A related resource that is included either physically or logically in the described resource.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
+        <rdfs:label xml:lang="en">Has Part</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://purl.org/dc/terms/identifier">
         <terms:description xml:lang="en">Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN).  Persistent identifiers should be provided as HTTP URIs.</terms:description>
@@ -6117,19 +6698,20 @@ A primary source relation is a particular case of derivation of secondary materi
         <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
         <rdfs:label xml:lang="en">Identifier</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:about="http://purl.org/dc/terms/isPartOf">
-        <terms:description xml:lang="en">This property is intended to be used with non-literal values. This property is an inverse property of Has Part.</terms:description>
-        <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2000-07-11</terms:issued>
-        <rdfs:comment xml:lang="en">A related resource in which the described resource is physically or logically included.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
-        <rdfs:label xml:lang="en">Is Part Of</rdfs:label>
-    </rdf:Description>
     <rdf:Description rdf:about="http://purl.org/dc/terms/issued">
         <terms:description xml:lang="en">Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.</terms:description>
         <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2000-07-11</terms:issued>
         <rdfs:comment xml:lang="en">Date of formal issuance of the resource.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
         <rdfs:label xml:lang="en">Date Issued</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://purl.org/dc/terms/language">
+        <dcam:rangeIncludes rdf:resource="http://purl.org/dc/terms/LinguisticSystem"/>
+        <terms:description xml:lang="en">Recommended practice is to use either a non-literal value representing a language from a controlled vocabulary such as ISO 639-2 or ISO 639-3, or a literal value consisting of an IETF Best Current Practice 47 [[IETF-BCP47](https://tools.ietf.org/html/bcp47)] language tag.</terms:description>
+        <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-01-14</terms:issued>
+        <rdfs:comment xml:lang="en">A language of the resource.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
+        <rdfs:label xml:lang="en">Language</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://purl.org/dc/terms/license">
         <dcam:rangeIncludes rdf:resource="http://purl.org/dc/terms/LicenseDocument"/>
@@ -6153,6 +6735,14 @@ A primary source relation is a particular case of derivation of secondary materi
         <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
         <rdfs:label xml:lang="en">Publisher</rdfs:label>
     </rdf:Description>
+    <rdf:Description rdf:about="http://purl.org/dc/terms/rights">
+        <dcam:rangeIncludes rdf:resource="http://purl.org/dc/terms/RightsStatement"/>
+        <terms:description xml:lang="en">Typically, rights information includes a statement about various property rights associated with the resource, including intellectual property rights.  Recommended practice is to refer to a rights statement with a URI.  If this is not possible or feasible, a literal value (name, label, or short text) may be provided.</terms:description>
+        <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2008-01-14</terms:issued>
+        <rdfs:comment xml:lang="en">Information about rights held in and over the resource.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
+        <rdfs:label xml:lang="en">Rights</rdfs:label>
+    </rdf:Description>
     <rdf:Description rdf:about="http://purl.org/dc/terms/spatial">
         <dcam:rangeIncludes rdf:resource="http://purl.org/dc/terms/Location"/>
         <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2000-07-11</terms:issued>
@@ -6173,17 +6763,17 @@ A primary source relation is a particular case of derivation of secondary materi
         <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
         <rdfs:label xml:lang="en">Type</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:about="http://www.w3.org/2006/vcard/ns#hasEmail">
-        <rdfs:label>hasEmail</rdfs:label>
-    </rdf:Description>
-    <rdf:Description rdf:about="http://www.w3.org/2006/vcard/ns#hasTelephone">
-        <rdfs:label>hasTelephone</rdfs:label>
+    <rdf:Description rdf:about="http://www.w3.org/ns/odrl/2/hasPolicy">
+        <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/odrl/2/"/>
+        <rdfs:label xml:lang="en">Target Policy</rdfs:label>
+        <skos:definition xml:lang="en">Identifies an ODRL Policy for which the identified Asset is the target Asset to all the Rules.</skos:definition>
+        <skos:note xml:lang="en">The Asset being identified MUST be inferred to be the target Asset of all of the Rules of the Policy.</skos:note>
     </rdf:Description>
     <rdf:Description rdf:about="https://w3id.org/ejp-rd/vocabulary#personalData">
+        <obo:IAO_0100001 rdf:resource="https://w3id.org/dpv#hasPersonalData"/>
+        <rdfs:comment>Deprecated: use dpv:hasPersonalData.</rdfs:comment>
         <rdfs:label>personalData</rdfs:label>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://w3id.org/ejp-rd/vocabulary#populationCoverage">
-        <rdfs:label>populationCoverage</rdfs:label>
+        <owl:deprecated>true</owl:deprecated>
     </rdf:Description>
     
 
@@ -6229,10 +6819,10 @@ A primary source relation is a particular case of derivation of secondary materi
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
-    <rdf:Description rdf:about="urn:swrl#e">
+    <rdf:Description rdf:about="urn:swrl:var#e">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="urn:swrl#d">
+    <rdf:Description rdf:about="urn:swrl:var#d">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
     <rdf:Description>
@@ -6244,8 +6834,8 @@ A primary source relation is a particular case of derivation of secondary materi
                     <rdf:Description>
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="http://purl.obolibrary.org/obo/RO_0000053"/>
-                        <swrl:argument1 rdf:resource="urn:swrl#e"/>
-                        <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#d"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest>
@@ -6255,7 +6845,7 @@ A primary source relation is a particular case of derivation of secondary materi
                             <rdf:Description>
                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
                                 <swrl:classPredicate rdf:resource="http://purl.obolibrary.org/obo/BFO_0000016"/>
-                                <swrl:argument1 rdf:resource="urn:swrl#d"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#d"/>
                             </rdf:Description>
                         </rdf:first>
                         <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -6270,8 +6860,8 @@ A primary source relation is a particular case of derivation of secondary materi
                     <rdf:Description>
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="http://purl.obolibrary.org/obo/RO_0000091"/>
-                        <swrl:argument1 rdf:resource="urn:swrl#e"/>
-                        <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#d"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -6287,8 +6877,8 @@ A primary source relation is a particular case of derivation of secondary materi
                     <rdf:Description>
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="http://purl.obolibrary.org/obo/RO_0000053"/>
-                        <swrl:argument1 rdf:resource="urn:swrl#e"/>
-                        <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#d"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest>
@@ -6298,7 +6888,7 @@ A primary source relation is a particular case of derivation of secondary materi
                             <rdf:Description>
                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
                                 <swrl:classPredicate rdf:resource="http://purl.obolibrary.org/obo/BFO_0000019"/>
-                                <swrl:argument1 rdf:resource="urn:swrl#d"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#d"/>
                             </rdf:Description>
                         </rdf:first>
                         <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -6313,8 +6903,8 @@ A primary source relation is a particular case of derivation of secondary materi
                     <rdf:Description>
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="http://purl.obolibrary.org/obo/RO_0000086"/>
-                        <swrl:argument1 rdf:resource="urn:swrl#e"/>
-                        <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#d"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -6330,8 +6920,8 @@ A primary source relation is a particular case of derivation of secondary materi
                     <rdf:Description>
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="http://purl.obolibrary.org/obo/RO_0000053"/>
-                        <swrl:argument1 rdf:resource="urn:swrl#e"/>
-                        <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#d"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest>
@@ -6341,7 +6931,7 @@ A primary source relation is a particular case of derivation of secondary materi
                             <rdf:Description>
                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
                                 <swrl:classPredicate rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
-                                <swrl:argument1 rdf:resource="urn:swrl#d"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#d"/>
                             </rdf:Description>
                         </rdf:first>
                         <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -6356,8 +6946,8 @@ A primary source relation is a particular case of derivation of secondary materi
                     <rdf:Description>
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
-                        <swrl:argument1 rdf:resource="urn:swrl#e"/>
-                        <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#d"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -6373,8 +6963,8 @@ A primary source relation is a particular case of derivation of secondary materi
                     <rdf:Description>
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="http://purl.obolibrary.org/obo/RO_0000053"/>
-                        <swrl:argument1 rdf:resource="urn:swrl#e"/>
-                        <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#d"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest>
@@ -6384,7 +6974,7 @@ A primary source relation is a particular case of derivation of secondary materi
                             <rdf:Description>
                                 <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
                                 <swrl:classPredicate rdf:resource="http://purl.obolibrary.org/obo/BFO_0000034"/>
-                                <swrl:argument1 rdf:resource="urn:swrl#d"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#d"/>
                             </rdf:Description>
                         </rdf:first>
                         <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -6399,8 +6989,8 @@ A primary source relation is a particular case of derivation of secondary materi
                     <rdf:Description>
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="http://purl.obolibrary.org/obo/RO_0000085"/>
-                        <swrl:argument1 rdf:resource="urn:swrl#e"/>
-                        <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#d"/>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -6411,5 +7001,5 @@ A primary source relation is a particular case of derivation of secondary materi
 
 
 
-<!-- Generated by the OWL API (version 4.5.26) https://github.com/owlcs/owlapi -->
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
 

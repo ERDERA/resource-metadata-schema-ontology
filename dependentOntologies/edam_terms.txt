@@ -1,1 +1,2 @@
 http://edamontology.org/operation_2421
+http://edamontology.org/operation_0224

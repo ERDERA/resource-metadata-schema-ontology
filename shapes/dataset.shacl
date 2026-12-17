@@ -1,0 +1,120 @@
+@prefix : <http://fairdatapoint.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix healthdcatap: <http://healthdataportal.eu/ns/health#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix hc: <https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/> .
+
+# NOTE: the FDP web client displays sh:name with lodash _.capitalize, which LOWER-CASES everything
+# after the first letter, so example IRIs go in sh:description (displayed unchanged), never in sh:name.
+# Not every ERDERA Dataset is health data (e.g. UniProt), so the health-related properties
+# below are OPTIONAL here. biobank.shacl and patient-registry.shacl (whose schemas extend this
+# one) make them mandatory for Biobanks and Patient Registries.
+# healthdcatap: is the HealthDCAT-AP namespace used by Release 7/8 and by Health-RI.
+# Health category values: EHDS Art. 51 Health Categories vocabulary (production host, as in
+# HealthDCAT-AP Release 8): https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories
+
+:DatasetShape a sh:NodeShape ;
+    sh:targetClass dcat:Dataset ;
+
+    sh:property 
+    # [
+    #     sh:path healthdcatap:hdab ;
+    #     sh:name "Health Data Access Body (Germany is selected as an example default)" ;
+    #     sh:minCount 1 ;
+    #     sh:maxCount 1 ;
+    #     sh:nodeKind sh:IRI ;
+    #     sh:hasValue <http://example.org/hdab/national-health-authority-de> ;
+    #     sh:severity sh:Violation ;
+    #     dash:editor dash:URIEditor ;
+    #     dash:viewer dash:LabelViewer ;
+    #     sh:message "Dataset must have exactly one healthdcatap:hdab as an IRI" ;
+    # ] , 
+    [
+        sh:path healthdcatap:healthCategory ;
+        sh:name "Health Category" ;
+        sh:description "Health data only. EHDS Art. 51 category, e.g. EINS (health data from biobanks) or MRMR (medical registries). Mandatory for Biobanks and Patient Registries." ;
+        sh:nodeKind sh:IRI ;
+        sh:in ( hc:DIOH hc:EHCT hc:EHRS hc:EINS hc:EMRD hc:HGPD hc:HPML hc:HRAD hc:IDHP
+                hc:MRMR hc:NRPE hc:PGEH hc:PHDR hc:RMMD hc:RPDG hc:RQSH hc:WELA ) ;
+        sh:severity sh:Violation ;
+        sh:message "healthdcatap:healthCategory must be a term from the EHDS Art. 51 Health Categories vocabulary" ;
+        dash:editor dash:EnumSelectEditor ;
+        dash:viewer dash:LabelViewer ;
+    ] ,
+    # [
+    #     sh:name "Provenance (URL to description of the data's origin)" ;
+    #     sh:path dct:provenance ;
+    #     sh:hasValue <http://example.org/provenance/rare-disease-registry-how-we-collect> ;
+    #     sh:minCount 1 ;
+    #     sh:nodeKind sh:IRI ;
+    #     sh:severity sh:Violation ;
+    #     sh:message "Dataset must have at least one dct:provenance statement" ;
+    #     dash:editor dash:URIEditor ;
+    #     dash:viewer dash:LabelViewer ;
+    # ] , 
+    [
+        sh:name "Spatial coverage" ;
+        sh:description "e.g. Europe: http://data.europa.eu/nuts/code/EU or Germany: http://data.europa.eu/nuts/code/DE (case matters: EU, DE). Biobanks and Patient Registries must include http://data.europa.eu/nuts/code/EU." ;
+        sh:path dct:spatial ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Violation ;
+        sh:message "dct:spatial must be an IRI" ;
+        dash:editor dash:URIEditor ;
+        dash:viewer dash:LabelViewer ;
+    ] , 
+    # [
+    #     sh:name "The purpose of the dataset (from the dpv vocabulary; default is research and development)" ;
+    #     sh:path dpv:hasPurpose ;
+    #     sh:hasValue <https://w3id.org/dpv#ResearchAndDevelopment> ;
+    #     sh:minCount 1 ;
+    #     sh:nodeKind sh:IRI ;
+    #     sh:severity sh:Violation ;
+    #     sh:message "Dataset must have at least one dpv:hasPurpose" ;
+    #     dash:editor dash:URIEditor ;
+    #     dash:viewer dash:LabelViewer ;
+    # ] , 
+    # [
+    #     sh:name "Link to some sample data (required, but you can use the link to your Distribution if you don't have a smaller example)" ;
+    #     sh:path adms:sample ;
+    #     sh:minCount 1 ;
+    #     sh:nodeKind sh:IRI ;
+    #     sh:severity sh:Violation ;
+    #     sh:message "Non-public dataset must have at least one adms:sample distribution" ;
+    #     dash:editor dash:URIEditor ;
+    #     dash:viewer dash:LabelViewer ;
+    # ] , 
+    # [
+    #     sh:name "This will always be 'PERSONAL DATA' in EJP, so leave the default unless you know what you're doing" ;
+    #     sh:path dct:type ;
+    #     sh:minCount 1 ;
+    #     sh:maxCount 1 ;
+    #     sh:nodeKind sh:IRI ;
+    #     sh:hasValue <http://data.europa.eu/930/dataset-type/PERSONAL_DATA> ;
+    #     sh:severity sh:Violation ;
+    #     sh:message "Non-public dataset must have dct:type set to PERSONAL_DATA" ;
+    #     dash:editor dash:URIEditor ;
+    #     dash:viewer dash:LabelViewer ;
+    # ] , 
+    [
+        sh:name "Personal Data" ;
+        sh:description "For personal health data use https://w3id.org/dpv/pd#Health (case matters); leave empty if the dataset holds no personal data. Biobanks and Patient Registries must include https://w3id.org/dpv/pd#Health." ;
+        sh:path dpv:hasPersonalData ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Violation ;
+        sh:message "dpv:hasPersonalData must be an IRI (e.g. https://w3id.org/dpv/pd#Health)" ;
+        dash:editor dash:URIEditor ;
+        dash:viewer dash:LabelViewer ;
+    ] , [
+        sh:name "Health Theme" ;
+        sh:description "Health data only. e.g. http://www.wikidata.org/entity/Q55789681 (rare disease; case matters: capital Q), or a more specific Wikidata term. Biobanks and Patient Registries must include http://www.wikidata.org/entity/Q55789681." ;
+        sh:path healthdcatap:healthTheme ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Violation ;
+        sh:message "healthdcatap:healthTheme must be an IRI (e.g. a Wikidata URI)" ;
+        dash:editor dash:URIEditor ;
+        dash:viewer dash:LabelViewer ;
+    ] .

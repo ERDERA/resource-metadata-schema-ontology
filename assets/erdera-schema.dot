@@ -1,0 +1,43 @@
+digraph ERDERA {
+  graph [rankdir=TB, nodesep=0.45, ranksep=0.7, fontname="Helvetica,Arial,sans-serif", fontsize=11, label="ERDERA FAIR Data Point metadata schema (DCAT 3). Bold: mandatory; [min..max] cardinality. Hollow arrow: has all the properties of the box it points to. Blue arrow: the parent record links to its children.", labelloc=b, pad=0.3];
+  node [shape=plain, fontname="Helvetica,Arial,sans-serif", fontsize=10];
+  edge [fontname="Helvetica,Arial,sans-serif", fontsize=9, color="#444444"];
+  n0 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2f6db5" BGCOLOR="white"><TR><TD BGCOLOR="#e8f0fa" ALIGN="CENTER" CELLPADDING="5"><B>dcat:Resource</B><BR/><FONT POINT-SIZE="9">Any ERDERA resource</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><B>dcat:keyword : Literal  [1..*]</B><BR/><B>dcat:theme : IRI  [1..*]</B><BR/><B>dct:description : Literal  [1]</B><BR/><B>dct:language : IRI  [1]</B><BR/><B>dct:license : IRI  [1]</B><BR/><B>dct:title : Literal  [1]</B><BR/>dcat:landingPage : IRI  [0..1]<BR/>dcat:version : Literal  [0..1]<BR/>dct:accessRights : IRI  [0..1]<BR/>dct:identifier : Literal  [0..1]<BR/>dct:issued : xsd:dateTime  [0..1]<BR/>dct:modified : xsd:dateTime  [0..1]<BR/>ejp:vpConnection : IRI  [0..1]<BR/><FONT POINT-SIZE="8" COLOR="#555555">   one of ejp:VPDiscoverable</FONT><BR/>foaf:logo : IRI  [0..1]<BR/>odrl:hasPolicy : IRI  [0..1]</TD></TR></TABLE>>];
+  n1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2f6db5" BGCOLOR="white"><TR><TD BGCOLOR="#e8f0fa" ALIGN="CENTER" CELLPADDING="5"><B>dcat:Catalog</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">foaf:homepage : IRI  [0..1]</TD></TR></TABLE>>];
+  n2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2f6db5" BGCOLOR="white"><TR><TD BGCOLOR="#e8f0fa" ALIGN="CENTER" CELLPADDING="5"><B>dcat:Dataset</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">dct:spatial : IRI  [0..*]<BR/>dpv:hasPersonalData : IRI  [0..*]<BR/>healthdcatap:healthCategory : IRI  [0..*]<BR/><FONT POINT-SIZE="8" COLOR="#555555">   one of the 17 EHDS health categories (hc:)</FONT><BR/>healthdcatap:healthTheme : IRI  [0..*]</TD></TR></TABLE>>];
+  n3 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2f6db5" BGCOLOR="white"><TR><TD BGCOLOR="#e8f0fa" ALIGN="CENTER" CELLPADDING="5"><B>dcat:DataService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><B>dct:type : IRI  [1..*]</B><BR/>dcat:endpointDescription : IRI  [0..1]<BR/>dcat:endpointURL : IRI  [0..1]</TD></TR></TABLE>>];
+  n4 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#b8641d" BGCOLOR="white"><TR><TD BGCOLOR="#fbefe3" ALIGN="CENTER" CELLPADDING="5"><B>ejp:Guideline</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"></TD></TR></TABLE>>];
+  n5 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#b8641d" BGCOLOR="white"><TR><TD BGCOLOR="#fbefe3" ALIGN="CENTER" CELLPADDING="5"><B>ejp:Biobank</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><B>dct:spatial : IRI  [1..*]</B><BR/><FONT POINT-SIZE="8" COLOR="#555555">   must include nuts:EU</FONT><BR/><B>dpv:hasPersonalData : IRI  [1..*]</B><BR/><FONT POINT-SIZE="8" COLOR="#555555">   must include pd:Health</FONT><BR/><B>healthdcatap:healthCategory : IRI  [1..*]</B><BR/><B>healthdcatap:healthTheme : IRI  [1..*]</B><BR/><FONT POINT-SIZE="8" COLOR="#555555">   must include wd:Q55789681</FONT></TD></TR></TABLE>>];
+  n6 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#b8641d" BGCOLOR="white"><TR><TD BGCOLOR="#fbefe3" ALIGN="CENTER" CELLPADDING="5"><B>ejp:PatientRegistry</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><B>dct:spatial : IRI  [1..*]</B><BR/><FONT POINT-SIZE="8" COLOR="#555555">   must include nuts:EU</FONT><BR/><B>dpv:hasPersonalData : IRI  [1..*]</B><BR/><FONT POINT-SIZE="8" COLOR="#555555">   must include pd:Health</FONT><BR/><B>healthdcatap:healthCategory : IRI  [1..*]</B><BR/><B>healthdcatap:healthTheme : IRI  [1..*]</B><BR/><FONT POINT-SIZE="8" COLOR="#555555">   must include wd:Q55789681</FONT></TD></TR></TABLE>>];
+  n7 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2f6db5" BGCOLOR="white"><TR><TD BGCOLOR="#e8f0fa" ALIGN="CENTER" CELLPADDING="5"><B>dcat:Distribution</B><BR/><FONT POINT-SIZE="9">Not a dcat:Resource</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><B>dcat:accessURL : IRI  [1..*]</B><BR/><B>dcat:byteSize : xsd:nonNegativeInteger  [1]</B><BR/><B>dct:format : IRI  [1]</B><BR/><B>dct:license : IRI  [1]</B><BR/><B>dct:rights : IRI  [1]</B><BR/><B>dct:title : Literal  [1]</B><BR/>dcat:compressFormat : IRI  [0..1]<BR/>dcat:downloadURL : IRI  [0..*]<BR/>dcat:mediaType : IRI  [0..1]<BR/>dcat:packageFormat : IRI  [0..1]<BR/>dcat:spatialResolutionInMeters : xsd:decimal  [0..1]<BR/>dcat:temporalResolution : xsd:duration  [0..1]<BR/>dct:accessRights : IRI  [0..1]<BR/>dct:conformsTo : IRI  [0..*]<BR/>dct:description : Literal  [0..1]<BR/>dct:issued : xsd:dateTime  [0..1]<BR/>dct:modified : xsd:dateTime  [0..1]<BR/>ejp:vpConnection : IRI  [0..1]<BR/><FONT POINT-SIZE="8" COLOR="#555555">   one of ejp:VPDiscoverable</FONT><BR/>odrl:hasPolicy : IRI  [0..1]</TD></TR></TABLE>>];
+  n8 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#5d6570" BGCOLOR="white"><TR><TD BGCOLOR="#eef0f2" ALIGN="CENTER" CELLPADDING="5"><B>foaf:Organization</B><BR/><FONT POINT-SIZE="9">The publisher</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><B>dct:description : Literal  [1]</B><BR/><B>foaf:homepage : IRI  [1]</B><BR/><B>foaf:name : Literal  [1]</B><BR/>foaf:logo : IRI  [0..1]</TD></TR></TABLE>>];
+  n9 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#5d6570" BGCOLOR="white"><TR><TD BGCOLOR="#eef0f2" ALIGN="CENTER" CELLPADDING="5"><B>vcard:Kind</B><BR/><FONT POINT-SIZE="9">The contact point</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><B>vcard:hasURL : IRI  [1]</B></TD></TR></TABLE>>];
+  n10 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#5d6570" BGCOLOR="white"><TR><TD BGCOLOR="#eef0f2" ALIGN="CENTER" CELLPADDING="5"><B>sio:SIO_001166</B><BR/><FONT POINT-SIZE="9">annotation (population coverage)</FONT></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">rdfs:label : Literal  [0..*]<BR/><FONT POINT-SIZE="8" COLOR="#555555">   one of National, International, Regional, European</FONT></TD></TR></TABLE>>];
+  n1 -> n0 [arrowhead=empty, arrowsize=1.2, color="#222222"];
+  n0 -> n2 [dir=back, arrowtail=empty, arrowsize=1.2, color="#222222", weight=3];
+  n0 -> n3 [dir=back, arrowtail=empty, arrowsize=1.2, color="#222222", weight=3];
+  n0 -> n4 [dir=back, arrowtail=empty, arrowsize=1.2, color="#222222", weight=3];
+  n2 -> n5 [dir=back, arrowtail=empty, arrowsize=1.2, color="#222222", weight=3];
+  n2 -> n6 [dir=back, arrowtail=empty, arrowsize=1.2, color="#222222", weight=3];
+  n1 -> n2 [label="dcat:dataset  [0..*]\n(Datasets, Biobanks and Patient Registries)", arrowhead=vee, color="#2f6db5", fontcolor="#2f6db5"];
+  n1 -> n4 [label="dct:hasPart  [0..*]", arrowhead=vee, color="#2f6db5", fontcolor="#2f6db5"];
+  n1 -> n3 [label="dcat:service  [0..*]", arrowhead=vee, color="#2f6db5", fontcolor="#2f6db5"];
+  n2 -> n7 [label="dcat:distribution  [0..*]", arrowhead=vee, color="#2f6db5", fontcolor="#2f6db5"];
+  n7 -> n3 [label="dcat:accessService  [0..*]", arrowhead=vee, color="#2f6db5", fontcolor="#2f6db5", constraint=false];
+  n0 -> n9 [label="dcat:contactPoint  [1]", arrowhead=vee];
+  n0 -> n8 [label="dct:publisher  [1]", arrowhead=vee];
+  n3 -> n2 [label="dcat:servesDataset  [0..1]", arrowhead=vee];
+  n5 -> n10 [label="ejp:populationCoverage  [0..*]", arrowhead=vee];
+  n6 -> n10 [label="ejp:populationCoverage  [0..*]", arrowhead=vee];
+  { rank=same; n1; n0; n8; n9; }
+  n1 -> n0 [style=invis, weight=0];
+  n0 -> n8 [style=invis, weight=0];
+  n8 -> n9 [style=invis, weight=0];
+  { rank=same; n4; n3; n2; }
+  n4 -> n3 [style=invis, weight=0];
+  n3 -> n2 [style=invis, weight=0];
+  { rank=same; n5; n6; n7; }
+  n5 -> n6 [style=invis, weight=0];
+  n6 -> n7 [style=invis, weight=0];
+  { rank=same; n10; }
+}
